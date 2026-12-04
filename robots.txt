@@ -1,0 +1,5 @@
+# Use ONLY on a host that serves its own robots.txt (custom domain, Netlify, Cloudflare Pages, GitHub Pages). surge.sh subdomains override this file.
+User-agent: *
+Allow: /
+Disallow: /dl-
+Sitemap: https://nortiqtools.github.io/sitemap.xml
