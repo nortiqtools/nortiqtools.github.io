@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drive Auto-Organizer download</title><style>body{font:16px/1.5 system-ui,sans-serif;background:#0b1220;color:#e5e7eb;margin:0;padding:20px}.w{max-width:820px;margin:auto}h1{color:#fff}.c{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:16px;margin:12px 0}a{color:#38bdf8}.btn{display:inline-block;background:#22c55e;color:#04210f;padding:10px 18px;border-radius:8px;font-weight:700;text-decoration:none;margin:6px 6px 6px 0;border:0;cursor:pointer;font-size:1rem}.m{color:#94a3b8;font-size:.9rem}pre{background:#0b1220;border:1px solid #374151;border-radius:8px;padding:12px;overflow:auto;max-height:340px;font-size:.8rem}</style></head><body><div class="w"><h1>Drive Auto-Organizer</h1><p>Thank you. Copy the script into your own Google account and start with the dry run.</p><div class="c"><a class="btn" id="d0" href="#" download="drive-auto-organizer.gs">Download script file</a></div><div class="c"><h2>Setup guide</h2><ol><li>Open script.google.com, choose New project, delete the starter code, paste the script below and save.</li><li>Pick dryRun in the toolbar and press Run. Approve the permissions. A log spreadsheet appears in your Drive listing every planned move. Nothing moves yet.</li><li>Read the log. Edit categories, folder names and minAgeDays at the top of the script if you want.</li><li>Run organizeNow to move the files. Files are only moved, never deleted, renamed or shared. Move them back by hand from the log if needed.</li><li>Optional: run enableNightly for a nightly run, disableNightly to stop it. Only loose files at the top of My Drive are touched.</li></ol></div><div class="c"><h2>The script (Drive Auto-Organizer)</h2><button class="btn" onclick="cp()">Copy script</button><pre id="s">// Drive Auto-Organizer by NortiQ. Paste into script.google.com (New project) and save.
+// Moves loose files in the top level of My Drive into folders by type. Never deletes, renames or shares.
+// 1) Run dryRun(): it writes a log sheet &quot;Drive Organizer Log&quot; in your Drive. Nothing moves.
+// 2) Happy with the log? Run organizeNow() to move files.
+// 3) Optional: run enableNightly() to run every night, disableNightly() to stop.
+var CONFIG = {
+  minAgeDays: 7,                 // files edited more recently than this are left alone
+  maxFilesPerRun: 300,           // safety limit per run
+  rootOnly: true,                // only loose files at the top of My Drive
+  categories: {                  // folder name : list of mime-type prefixes or extensions
+    &#x27;Documents&#x27;: [&#x27;application/vnd.google-apps.document&#x27;, &#x27;application/msword&#x27;, &#x27;application/vnd.openxmlformats-officedocument.wordprocessingml&#x27;, &#x27;text/plain&#x27;],
+    &#x27;Spreadsheets&#x27;: [&#x27;application/vnd.google-apps.spreadsheet&#x27;, &#x27;application/vnd.ms-excel&#x27;, &#x27;application/vnd.openxmlformats-officedocument.spreadsheetml&#x27;, &#x27;text/csv&#x27;],
+    &#x27;Presentations&#x27;: [&#x27;application/vnd.google-apps.presentation&#x27;, &#x27;application/vnd.ms-powerpoint&#x27;, &#x27;application/vnd.openxmlformats-officedocument.presentationml&#x27;],
+    &#x27;PDFs&#x27;: [&#x27;application/pdf&#x27;],
+    &#x27;Images&#x27;: [&#x27;image/&#x27;],
+    &#x27;Videos&#x27;: [&#x27;video/&#x27;],
+    &#x27;Audio&#x27;: [&#x27;audio/&#x27;],
+    &#x27;Archives&#x27;: [&#x27;application/zip&#x27;, &#x27;application/x-zip&#x27;, &#x27;application/x-rar&#x27;, &#x27;application/gzip&#x27;]
+  },
+  otherFolder: &#x27;Other files&#x27;
+};
+
+function dryRun() { run_(false); }
+function organizeNow() { run_(true); }
+
+function run_(live) {
+  var root = DriveApp.getRootFolder();
+  var files = root.getFiles();
+  var cutoff = new Date(Date.now() - CONFIG.minAgeDays * 86400000);
+  var log = [[&#x27;File&#x27;, &#x27;Type&#x27;, &#x27;Planned folder&#x27;, live ? &#x27;Moved&#x27; : &#x27;Dry run&#x27;]];
+  var n = 0;
+  while (files.hasNext() &amp;&amp; n &lt; CONFIG.maxFilesPerRun) {
+    var f = files.next();
+    if (f.getLastUpdated() &gt; cutoff) continue;
+    var folder = pick_(f.getMimeType());
+    if (live) { target_(root, folder).addFile(f); root.removeFile(f); }
+    log.push([f.getName(), f.getMimeType(), folder, live ? &#x27;yes&#x27; : &#x27;no (dry run)&#x27;]);
+    n++;
+  }
+  var ss = SpreadsheetApp.create(&#x27;Drive Organizer Log &#x27; + new Date().toISOString().slice(0, 10));
+  ss.getActiveSheet().getRange(1, 1, log.length, 4).setValues(log);
+  Logger.log((live ? &#x27;Moved &#x27; : &#x27;Would move &#x27;) + n + &#x27; files. Log: &#x27; + ss.getUrl());
+}
+function pick_(mime) {
+  for (var name in CONFIG.categories) {
+    var list = CONFIG.categories[name];
+    for (var i = 0; i &lt; list.length; i++) if (mime.indexOf(list[i]) === 0) return name;
+  }
+  return CONFIG.otherFolder;
+}
+function target_(root, name) {
+  var it = root.getFoldersByName(name);
+  return it.hasNext() ? it.next() : root.createFolder(name);
+}
+function enableNightly() {
+  disableNightly();
+  ScriptApp.newTrigger(&#x27;organizeNow&#x27;).timeBased().everyDays(1).atHour(2).create();
+}
+function disableNightly() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === &#x27;organizeNow&#x27;) ScriptApp.deleteTrigger(t);
+  });
+}
+</pre></div><p class="m">NortiQ Tools. Support: nortiqgroup@gmail.com. Not affiliated with Google. Planning aid only.</p></div><script>function u(s,m){const r=atob(s),a=new Uint8Array(r.length);for(let i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type:m}))}document.getElementById('d0').href=u('Ly8gRHJpdmUgQXV0by1Pcmdhbml6ZXIgYnkgTm9ydGlRLiBQYXN0ZSBpbnRvIHNjcmlwdC5nb29nbGUuY29tIChOZXcgcHJvamVjdCkgYW5kIHNhdmUuCi8vIE1vdmVzIGxvb3NlIGZpbGVzIGluIHRoZSB0b3AgbGV2ZWwgb2YgTXkgRHJpdmUgaW50byBmb2xkZXJzIGJ5IHR5cGUuIE5ldmVyIGRlbGV0ZXMsIHJlbmFtZXMgb3Igc2hhcmVzLgovLyAxKSBSdW4gZHJ5UnVuKCk6IGl0IHdyaXRlcyBhIGxvZyBzaGVldCAiRHJpdmUgT3JnYW5pemVyIExvZyIgaW4geW91ciBEcml2ZS4gTm90aGluZyBtb3Zlcy4KLy8gMikgSGFwcHkgd2l0aCB0aGUgbG9nPyBSdW4gb3JnYW5pemVOb3coKSB0byBtb3ZlIGZpbGVzLgovLyAzKSBPcHRpb25hbDogcnVuIGVuYWJsZU5pZ2h0bHkoKSB0byBydW4gZXZlcnkgbmlnaHQsIGRpc2FibGVOaWdodGx5KCkgdG8gc3RvcC4KdmFyIENPTkZJRyA9IHsKICBtaW5BZ2VEYXlzOiA3LCAgICAgICAgICAgICAgICAgLy8gZmlsZXMgZWRpdGVkIG1vcmUgcmVjZW50bHkgdGhhbiB0aGlzIGFyZSBsZWZ0IGFsb25lCiAgbWF4RmlsZXNQZXJSdW46IDMwMCwgICAgICAgICAgIC8vIHNhZmV0eSBsaW1pdCBwZXIgcnVuCiAgcm9vdE9ubHk6IHRydWUsICAgICAgICAgICAgICAgIC8vIG9ubHkgbG9vc2UgZmlsZXMgYXQgdGhlIHRvcCBvZiBNeSBEcml2ZQogIGNhdGVnb3JpZXM6IHsgICAgICAgICAgICAgICAgICAvLyBmb2xkZXIgbmFtZSA6IGxpc3Qgb2YgbWltZS10eXBlIHByZWZpeGVzIG9yIGV4dGVuc2lvbnMKICAgICdEb2N1bWVudHMnOiBbJ2FwcGxpY2F0aW9uL3ZuZC5nb29nbGUtYXBwcy5kb2N1bWVudCcsICdhcHBsaWNhdGlvbi9tc3dvcmQnLCAnYXBwbGljYXRpb24vdm5kLm9wZW54bWxmb3JtYXRzLW9mZmljZWRvY3VtZW50LndvcmRwcm9jZXNzaW5nbWwnLCAndGV4dC9wbGFpbiddLAogICAgJ1NwcmVhZHNoZWV0cyc6IFsnYXBwbGljYXRpb24vdm5kLmdvb2dsZS1hcHBzLnNwcmVhZHNoZWV0JywgJ2FwcGxpY2F0aW9uL3ZuZC5tcy1leGNlbCcsICdhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtb2ZmaWNlZG9jdW1lbnQuc3ByZWFkc2hlZXRtbCcsICd0ZXh0L2NzdiddLAogICAgJ1ByZXNlbnRhdGlvbnMnOiBbJ2FwcGxpY2F0aW9uL3ZuZC5nb29nbGUtYXBwcy5wcmVzZW50YXRpb24nLCAnYXBwbGljYXRpb24vdm5kLm1zLXBvd2VycG9pbnQnLCAnYXBwbGljYXRpb24vdm5kLm9wZW54bWxmb3JtYXRzLW9mZmljZWRvY3VtZW50LnByZXNlbnRhdGlvbm1sJ10sCiAgICAnUERGcyc6IFsnYXBwbGljYXRpb24vcGRmJ10sCiAgICAnSW1hZ2VzJzogWydpbWFnZS8nXSwKICAgICdWaWRlb3MnOiBbJ3ZpZGVvLyddLAogICAgJ0F1ZGlvJzogWydhdWRpby8nXSwKICAgICdBcmNoaXZlcyc6IFsnYXBwbGljYXRpb24vemlwJywgJ2FwcGxpY2F0aW9uL3gtemlwJywgJ2FwcGxpY2F0aW9uL3gtcmFyJywgJ2FwcGxpY2F0aW9uL2d6aXAnXQogIH0sCiAgb3RoZXJGb2xkZXI6ICdPdGhlciBmaWxlcycKfTsKCmZ1bmN0aW9uIGRyeVJ1bigpIHsgcnVuXyhmYWxzZSk7IH0KZnVuY3Rpb24gb3JnYW5pemVOb3coKSB7IHJ1bl8odHJ1ZSk7IH0KCmZ1bmN0aW9uIHJ1bl8obGl2ZSkgewogIHZhciByb290ID0gRHJpdmVBcHAuZ2V0Um9vdEZvbGRlcigpOwogIHZhciBmaWxlcyA9IHJvb3QuZ2V0RmlsZXMoKTsKICB2YXIgY3V0b2ZmID0gbmV3IERhdGUoRGF0ZS5ub3coKSAtIENPTkZJRy5taW5BZ2VEYXlzICogODY0MDAwMDApOwogIHZhciBsb2cgPSBbWydGaWxlJywgJ1R5cGUnLCAnUGxhbm5lZCBmb2xkZXInLCBsaXZlID8gJ01vdmVkJyA6ICdEcnkgcnVuJ11dOwogIHZhciBuID0gMDsKICB3aGlsZSAoZmlsZXMuaGFzTmV4dCgpICYmIG4gPCBDT05GSUcubWF4RmlsZXNQZXJSdW4pIHsKICAgIHZhciBmID0gZmlsZXMubmV4dCgpOwogICAgaWYgKGYuZ2V0TGFzdFVwZGF0ZWQoKSA+IGN1dG9mZikgY29udGludWU7CiAgICB2YXIgZm9sZGVyID0gcGlja18oZi5nZXRNaW1lVHlwZSgpKTsKICAgIGlmIChsaXZlKSB7IHRhcmdldF8ocm9vdCwgZm9sZGVyKS5hZGRGaWxlKGYpOyByb290LnJlbW92ZUZpbGUoZik7IH0KICAgIGxvZy5wdXNoKFtmLmdldE5hbWUoKSwgZi5nZXRNaW1lVHlwZSgpLCBmb2xkZXIsIGxpdmUgPyAneWVzJyA6ICdubyAoZHJ5IHJ1biknXSk7CiAgICBuKys7CiAgfQogIHZhciBzcyA9IFNwcmVhZHNoZWV0QXBwLmNyZWF0ZSgnRHJpdmUgT3JnYW5pemVyIExvZyAnICsgbmV3IERhdGUoKS50b0lTT1N0cmluZygpLnNsaWNlKDAsIDEwKSk7CiAgc3MuZ2V0QWN0aXZlU2hlZXQoKS5nZXRSYW5nZSgxLCAxLCBsb2cubGVuZ3RoLCA0KS5zZXRWYWx1ZXMobG9nKTsKICBMb2dnZXIubG9nKChsaXZlID8gJ01vdmVkICcgOiAnV291bGQgbW92ZSAnKSArIG4gKyAnIGZpbGVzLiBMb2c6ICcgKyBzcy5nZXRVcmwoKSk7Cn0KZnVuY3Rpb24gcGlja18obWltZSkgewogIGZvciAodmFyIG5hbWUgaW4gQ09ORklHLmNhdGVnb3JpZXMpIHsKICAgIHZhciBsaXN0ID0gQ09ORklHLmNhdGVnb3JpZXNbbmFtZV07CiAgICBmb3IgKHZhciBpID0gMDsgaSA8IGxpc3QubGVuZ3RoOyBpKyspIGlmIChtaW1lLmluZGV4T2YobGlzdFtpXSkgPT09IDApIHJldHVybiBuYW1lOwogIH0KICByZXR1cm4gQ09ORklHLm90aGVyRm9sZGVyOwp9CmZ1bmN0aW9uIHRhcmdldF8ocm9vdCwgbmFtZSkgewogIHZhciBpdCA9IHJvb3QuZ2V0Rm9sZGVyc0J5TmFtZShuYW1lKTsKICByZXR1cm4gaXQuaGFzTmV4dCgpID8gaXQubmV4dCgpIDogcm9vdC5jcmVhdGVGb2xkZXIobmFtZSk7Cn0KZnVuY3Rpb24gZW5hYmxlTmlnaHRseSgpIHsKICBkaXNhYmxlTmlnaHRseSgpOwogIFNjcmlwdEFwcC5uZXdUcmlnZ2VyKCdvcmdhbml6ZU5vdycpLnRpbWVCYXNlZCgpLmV2ZXJ5RGF5cygxKS5hdEhvdXIoMikuY3JlYXRlKCk7Cn0KZnVuY3Rpb24gZGlzYWJsZU5pZ2h0bHkoKSB7CiAgU2NyaXB0QXBwLmdldFByb2plY3RUcmlnZ2VycygpLmZvckVhY2goZnVuY3Rpb24gKHQpIHsKICAgIGlmICh0LmdldEhhbmRsZXJGdW5jdGlvbigpID09PSAnb3JnYW5pemVOb3cnKSBTY3JpcHRBcHAuZGVsZXRlVHJpZ2dlcih0KTsKICB9KTsKfQo=','text/plain');function cp(){const o=document.getElementById('s');const r=document.createRange();r.selectNode(o);getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}</script></body></html>
