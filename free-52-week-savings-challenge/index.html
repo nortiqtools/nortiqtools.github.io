@@ -3,7 +3,7 @@
 <div class="c"><div class="m">Saved so far (ticked weeks)</div><div class="big" id="tot">$0</div><div class="m" id="cnt">0 of 52 weeks</div></div>
 <div class="c"><div class="g" id="g"></div><p class="m np">Ticks are saved in this browser on this device. Hard week? Swap amounts around: any order reaches the same total.</p></div>
 <div class="c np"><b>Want to know what is safe to spend each payday?</b><p>The challenge tells you what to put aside. The <a href="/paycheck-budget-spreadsheet/">Paycheck Budget Sheet</a> ($9) shows your safe-to-spend number for every paycheck after bills, debt and savings.</p></div>
-<p class="m">Planning aid only, not financial advice. NortiQ Group LLC.</p></div>
+<p class="m">Estimates only, not financial advice. NortiQ Group LLC.</p></div>
 <nav class="np" style="max-width:760px;margin:24px auto;padding:12px;font:14px system-ui,sans-serif;color:#94a3b8;border-top:1px solid #334155">Related: <a href="/savings-goals-planner/">Savings Goals Planner</a> | <a href="/paycheck-budget-spreadsheet/">Paycheck Budget Sheet</a><br><a href="/products/">All NortiQ products</a> | <a href="/free/">Free tools</a> | <a href="/">NortiQ Tools home</a></nav>
 <script>const g=document.getElementById('g');let S={};try{S=JSON.parse(localStorage.getItem('nq_52w'))||{}}catch(e){}
 for(let w=1;w<=52;w++){const l=document.createElement('label');l.innerHTML='<input type="checkbox"> Week '+w+' <b>$'+w+'</b>';const c=l.firstChild;c.checked=!!S[w];l.className=S[w]?'on':'';c.onchange=()=>{S[w]=c.checked;l.className=c.checked?'on':'';localStorage.setItem('nq_52w',JSON.stringify(S));up()};g.appendChild(l)}
