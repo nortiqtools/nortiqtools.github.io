@@ -33,7 +33,14 @@ td,th{border-bottom:1px solid #e4eaf1;padding:7px 8px;text-align:start}
 code{background:#f2f5f9;padding:1px 5px;border-radius:5px;font-size:.86em}
 footer{margin:30px 0 40px;font-size:.86rem;color:#5b6b80}
 .note{font-size:.84rem;color:#5b6b80;margin:10px 0 0}
-@media(max-width:520px){.grid,.out{grid-template-columns:1fr}}
+td.eq{text-align:left;font-variant-numeric:tabular-nums}
+@media(max-width:520px){
+  .grid,.out{grid-template-columns:1fr}
+  table,tbody,tr,th,td{display:block;width:100%}
+  tr{border-bottom:1px solid #e4eaf1;padding:8px 0}
+  th,td{border:0;padding:2px 0}
+  td.eq{text-align:left;white-space:nowrap;overflow-x:auto;font-size:.95rem}
+}
 </style></head><body>
 <header><div class="w"><h1>حاسبة أرباح الدفع عند الاستلام</h1><p class="sub">اكتب أرقامك، وشوف ربحك الحقيقي بعد الشحن والرفض — النتيجة بتتحدث وانت بتكتب.</p></div></header>
 <main class="w">
@@ -57,19 +64,19 @@ footer{margin:30px 0 40px;font-size:.86rem;color:#5b6b80}
 </div>
 <h2>إزاي الرقم بيطلع (كل الأرقام اللي تحت بتتغير مع أرقامك)</h2>
 <table><tbody id="ftab">
-<tr><td><code>H = P - C - K - S - P*fee</code></td><td id="fh">—</td></tr>
-<tr><td><code>I = Sn + K + dead*C</code></td><td id="fi">—</td></tr>
-<tr><td><code>break-even = H / (H + I)</code></td><td id="fj">—</td></tr>
-<tr><td><code>per order = (1-r)*H - r*I - ad</code></td><td id="fk">—</td></tr>
-<tr><td><code>ROAS = P / ((1-r)*H - r*I)</code></td><td id="fm">—</td></tr>
+<tr><td><code>H = P - C - K - S - P*fee</code></td><td class="eq" id="fh" dir="ltr">—</td></tr>
+<tr><td><code>I = Sn + K + dead*C</code></td><td class="eq" id="fi" dir="ltr">—</td></tr>
+<tr><td><code>break-even = H / (H + I)</code></td><td class="eq" id="fj" dir="ltr">—</td></tr>
+<tr><td><code>per order = (1-r)*H - r*I - ad</code></td><td class="eq" id="fk" dir="ltr">—</td></tr>
+<tr><td><code>ROAS = P / ((1-r)*H - r*I)</code></td><td class="eq" id="fm" dir="ltr">—</td></tr>
 </tbody></table>
 <p class="note">الحاسبة دي أداة تخطيط، مش نصيحة محاسبية أو ضريبية. الشحن ورسوم التحصيل بتختلف من شركة لشركة، فاستخدم أرقام شركتك.</p>
 </main>
-<footer><div class="w"><p>ع</p></div></footer>
+<footer><div class="w"><p>عايز الشيت الكامل بالطلبات والشهور وعائد الإعلانات؟ <a href="/cod-seller-profit-kit-arabic-english/">ملف أرباح البيع بالدفع عند الاستلام</a></p></div></footer>
 <script>
 var $=function(id){return document.getElementById(id)};
 function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v;}
-function money(x){return (Math.round(x*100)/100).toLocaleString(document.documentElement.lang==='ar'?'ar-EG':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function money(x){return (Math.round(x*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function calc(){
   var P=num('price'),C=num('cost'),K=num('pack'),fee=num('cod')/100,
       S=num('shipok'),Sn=num('shipno'),r=num('refuse')/100,
