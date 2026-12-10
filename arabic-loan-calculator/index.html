@@ -3,7 +3,7 @@
 <div class="c"><h2>بيانات القرض</h2>
 <div class="row">
 <div><label for="amount">مبلغ القرض</label><input id="amount" type="number" inputmode="decimal" min="0" step="1000" value="300000"></div>
-<div><label for="rate">نسبة الفائدة السنوية %</label><input id="rate" type="number" inputmode="decimal" min="0" step="0.25" value="21"></div>
+<div><label for="rate">نسبة الفائدة السنوية (%)</label><input id="rate" type="number" inputmode="decimal" min="0" step="0.25" value="21"></div>
 <div><label for="years">عدد السنين</label><input id="years" type="number" inputmode="decimal" min="1" max="40" step="1" value="5"></div>
 </div>
 <div class="row" style="margin-top:6px">
@@ -44,7 +44,7 @@
 (function(){
 var A=document.getElementById('amount'),R=document.getElementById('rate'),Y=document.getElementById('years'),C=document.getElementById('cur');
 function num(el,min){var v=parseFloat(el.value);if(isNaN(v)||v<0)v=min||0;return v;}
-function money(v){var s=Math.round(v).toString();s=s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u066C');return s+' '+C.value;}
+function money(v){var s=Math.round(v).toString();s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',');return s+' '+C.value;}
 function pmt(P,i,n){if(n<=0)return 0;if(i===0)return P/n;return P*i/(1-Math.pow(1+i,-n));}
 function payoff(P,i,pay,cap){var b=P,tot=0,m=0;while(b>0.01&&m<cap){var interest=b*i;var principal=pay-interest;if(principal<=0)return null;tot+=interest;b-=principal;m++;}return {months:m,interest:tot};}
 function months(m){var y=Math.floor(m/12),r=m%12;var out=[];if(y)out.push(y+(y===1?' سنة':(y===2?' سنتين':' سنين')));if(r)out.push(r+(r===1?' شهر':(r===2?' شهرين':(r<=10?' شهور':' شهر'))));return out.length?out.join(' و '):'—';}
