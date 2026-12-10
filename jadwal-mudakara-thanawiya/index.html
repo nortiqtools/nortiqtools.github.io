@@ -130,13 +130,13 @@ function build(){
     var isRest=day.getDay()===5; // Friday
     var lines=[];
     if(!isRest){
-      var rev=subs.filter(function(s){
-        var ex=new Date(s.date); ex.setHours(0,0,0,0);
-        var diff=Math.round((ex-day)/86400000);
-        return diff>=0&&diff<=1;
-      });
-      if(rev.length){
-        lines=rev.map(function(s){return {t:s.name,h:per/rev.length,kind:"rev"}});
+      var dd=function(s){var ex=new Date(s.date); ex.setHours(0,0,0,0); return Math.round((ex-day)/86400000)};
+      var examToday=subs.filter(function(s){return dd(s)===0});
+      var rev=subs.filter(function(s){return dd(s)===1});
+      if(examToday.length){
+        lines=examToday.map(function(s){return {t:s.name,h:1,kind:"exam"}});
+      }else if(rev.length){
+        lines=rev.map(function(s){return {t:s.name,h:(per-1)/rev.length,kind:"rev"}});
       }else{
         var cand=subs.filter(function(s){var ex=new Date(s.date);ex.setHours(0,0,0,0);return ex>=day});
         if(!cand.length) cand=subs;
@@ -156,10 +156,11 @@ function build(){
   plan.forEach(function(p){
     var tr=document.createElement("tr");
     if(p.rest)tr.className="rest";
-    else if(p.lines.length&&p.lines[0].kind==="rev")tr.className="rev";
+    else if(p.lines.length&&(p.lines[0].kind==="rev"||p.lines[0].kind==="exam"))tr.className="rev";
     var txt=p.rest?"راحة":p.lines.map(function(l){
       var h=Math.round(l.h*10)/10;
-      return (l.kind==="rev"?"مراجعة ":"")+l.t+" ("+ar(h)+" س)";
+      var pre=l.kind==="rev"?"مراجعة ":l.kind==="exam"?"امتحان ":"";
+      return pre+l.t+" ("+ar(h)+" س)";
     }).join(" + ");
     var hrs=p.rest?0:p.lines.reduce(function(a,b){return a+b.h},0);
     totalH+=hrs;
