@@ -1,0 +1,93 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مخطط الوجبات الأسبوعي وميزانية السوق بالعربي | Excel وGoogle Sheets | NortiQ</title>
+<meta name="description" content="مخطط وجبات أسبوعي بالعربي في ملف Excel بيشتغل في Google Sheets: ٤ أسابيع فطار وغدا وعشا، قايمة سوق بالسعر التقديري والفعلي، ميزانية كل أسبوع، وملخص شهر برسم بياني.">
+<link rel="canonical" href="https://nortiqtools.github.io/mokhatat-wajabat-osbouy/">
+<script data-goatcounter="https://nortiq-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.75 "Noto Naskh Arabic",system-ui,Segoe UI,Arial,sans-serif;background:#f6fbf8;color:#1f2a24}
+.w{max-width:780px;margin:0 auto;padding:0 18px}
+header{background:#1f6f4a;color:#fff;padding:34px 0 30px}
+header h1{margin:0 0 10px;font-size:1.7rem;line-height:1.4}header p{margin:0;opacity:.95}
+section{padding:26px 0;border-bottom:1px solid #d9e8df}
+h2{font-size:1.3rem;margin:0 0 12px;color:#145034}
+p{margin:0 0 12px}ul{margin:0 0 12px;padding-inline-start:22px}li{margin-bottom:7px}
+.buy{display:inline-block;background:#1f6f4a;color:#fff;text-decoration:none;padding:13px 26px;border-radius:10px;font-weight:700;font-size:1.05rem}
+.price{font-size:.95rem;color:#5a6a5f;margin-top:8px}
+.card{background:#fff;border:1px solid #d9e8df;border-radius:12px;padding:16px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0}td,th{border:1px solid #d9e8df;padding:8px;text-align:right;font-size:.95rem}
+th{background:#e8f5ec}
+details{background:#fff;border:1px solid #d9e8df;border-radius:10px;padding:12px 14px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}.m{font-size:.9rem;color:#5a6a5f}
+footer{padding:26px 0 40px;font-size:.9rem;color:#5a6a5f}
+</style></head><body>
+<header><div class="w">
+<h1>مخطط الوجبات الأسبوعي وميزانية السوق، بالعربي وفي ملف واحد</h1>
+<p>أربع أسابيع، كل يوم فيه فطار وغدا وعشا. وقايمة سوق بحسابها: تقدير، اللي اشتريته فعلًا، والفرق.</p>
+</div></header>
+<div class="w">
+
+<section>
+<p><a class="buy" href="https://buy.stripe.com/14A00b1Lv36y12Fa9t1Nv2U?client_reference_id=mokhatat-wajabat-osbouy">اطلبه دلوقتي — ٥ دولار</a></p>
+<p class="price">٥ دولار أمريكي، مرة واحدة. الملف ليك، وتحميل فوري بعد الدفع.</p>
+<p>اللي بتاخده: ملف Excel واحد فيه ٤ صفحات للأسابيع، صفحة قايمة السوق، صفحة ملخص الشهر برسم بياني، وصفحة مثال بأرقام خيالية. بيشتغل في Excel وفي Google Sheets.</p>
+</section>
+
+<section>
+<h2>المشكلة إن الوجبات والسوق بيقعدوا في دماغك طول الأسبوع</h2>
+<p>تفضل تفكر كل يوم «هنعمل إيه النهارده»، وتنزل السوق من غير قايمة، وترجع بحاجات ناقصة وحاجات زيادة، وتلاقي الفلوس خلصت قبل آخر الشهر ومش عارف راحت فين. الورقة اللي بتتكتب كل أسبوع بتبوظ، والشيت اللي مش محسوب مش بيقولك حاجة.</p>
+</section>
+
+<section>
+<h2>إيه اللي بيتغير مع الملف</h2>
+<ul>
+<li>٤ صفحات، واحدة لكل أسبوع: فطار وغدا وعشا لسبعة أيام، وملاحظات</li>
+<li>قايمة سوق بعمود للفئة والكمية والسعر التقديري، وعمود «اشتريته؟» والسعر الفعلي</li>
+<li>إجمالي التقدير، وإجمالي اللي اشتريته فعلًا، والفرق بينهم، بيتحسبوا لوحدهم</li>
+<li>ميزانية كل أسبوع: الميزانية، التقدير، اللي اتصرف، والفاضل</li>
+<li>ملخص الشهر: الأسابيع الأربعة في جدول واحد بالإجمالي، ومعاهم رسم بياني</li>
+<li>صفحة مثال بأرقام خيالية عشان تشوف الشكل قبل ما تبدأ</li>
+</ul>
+</section>
+
+<section>
+<h2>شكل الشيت</h2>
+<table>
+<tr><th>الصفحة</th><th>فيها إيه</th></tr>
+<tr><td>الأسبوع ١ إلى ٤</td><td>جدول ٧ أيام × فطار وغدا وعشا، وتحتهم الميزانية والتقدير واللي اتصرف والفاضل</td></tr>
+<tr><td>قايمة السوق</td><td>٤٠ صف: الصنف، الفئة، الكمية، السعر التقديري، اشتريته؟، السعر الفعلي، والإجماليات</td></tr>
+<tr><td>ملخص الشهر</td><td>الأربع أسابيع + الإجمالي + الفرق بين التقدير واللي اتصرف + رسم بياني</td></tr>
+<tr><td>مثال</td><td>أرقام خيالية لأربع أسابيع، عشان تشوف الشكل</td></tr>
+</table>
+</section>
+
+<section>
+<h2>لمين</h2>
+<p>لأي بيت بيطبخ أسبوعه وعايز يعرف قبل ما ينزل السوق هو محتاج إيه وبكام.</p>
+<h2>مش لمين</h2>
+<p>مش نصيحة تغذية ولا نصيحة مالية. الأرقام تقديرات بتكتبها انت، والأسعار بتتغير من مكان لمكان.</p>
+</section>
+
+<section>
+<h2>أسئلة</h2>
+<details><summary>بيشتغل على الموبايل؟</summary><p>أيوه، في تطبيق Excel أو Google Sheets.</p></details>
+<details><summary>بأي عملة؟</summary><p>أي عملة. الشيت أرقام، فاكتب مبالغ بعملتك، والجمع بيتحسب لوحده.</p></details>
+<details><summary>أقدر أستخدمه كل شهر؟</summary><p>أيوه، نفس الملف بيتعاد استخدامه. امسح الخانات الصفراء بس، والمعادلات تفضل زي ما هي.</p></details>
+<details><summary>محتاج أعرف Excel؟</summary><p>لأ. الخانات اللي بتتكتب فيها معلَّمة بلون، والباقي معادلات مش بتتلمس.</p></details>
+</section>
+
+<section>
+<h2>مين عمله</h2>
+<p>من NortiQ Group LLC. ملف رقمي، مفيش حاجة بتتشحن. سؤال أو مشكلة في الملف: nortiqgroup@gmail.com.</p>
+<p class="m">المتجر جديد، ومفيش تقييمات لسه. اللي نقدر نوريه لك هو اللي جوه الملف بالظبط، فوق، وطريقة توصلنا.</p>
+</section>
+
+<section>
+<h2>ابدأ من الأسبوع الجاي</h2>
+<p><a class="buy" href="https://buy.stripe.com/14A00b1Lv36y12Fa9t1Nv2U?client_reference_id=mokhatat-wajabat-osbouy">اطلبه دلوقتي — ٥ دولار</a></p>
+<p class="price">دفعة واحدة. تحميل فوري بعد الدفع، وبتوصل لصفحة التحميل على طول.</p>
+<p class="m">أداة تنظيم، مش نصيحة تغذية ولا نصيحة مالية. NortiQ Group LLC. منتج رقمي، مفيش حاجة بتتشحن.</p>
+</section>
+
+<footer><div>NortiQ Tools. جرّب الأدوات المجانية الأول لو لسه مش متأكد.</div></footer>
+</div></body></html>
