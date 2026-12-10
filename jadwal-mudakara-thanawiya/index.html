@@ -50,7 +50,7 @@ footer{padding:22px 0;font-size:13px;color:#5b6b80}
 
 <div class="w">
 <section class="no-print">
-<h2>١. موادك ومواعيدها</h2>
+<h2>موادك ومواعيدها</h2>
 <div class="card">
 <div id="rows"></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
@@ -67,7 +67,7 @@ footer{padding:22px 0;font-size:13px;color:#5b6b80}
 </section>
 
 <section id="out" style="display:none">
-<h2>٢. جدولك</h2>
+<h2>جدولك</h2>
 <div class="print-head" id="phead"></div>
 <div class="sum" id="sum"></div>
 <div style="overflow-x:auto"><table id="tbl"><thead><tr><th>اليوم</th><th>التاريخ</th><th>المذاكرة</th><th>الساعات</th></tr></thead><tbody></tbody></table></div>
@@ -75,7 +75,7 @@ footer{padding:22px 0;font-size:13px;color:#5b6b80}
 <button class="p" id="print">اطبع الجدول</button>
 <button class="s" id="again">عدّل وأعيد</button>
 </div>
-<p class="note no-print">الجدول ده اقتراح للتوزيع، مش وعد بنتيجة. عدّله على قد يومك.</p>
+<p class="note no-print">الجدول ده مبني على التوزيع، مش وعد إنك تنجح. عدّله على قد يومك.</p>
 </section>
 </div>
 <footer><div class="w">من NortiQ Group LLC. أداة تخطيط، مش نصيحة دراسية. مفيش حاجة بتترفع، وكل حاجة بتتحفظ في المتصفح بتاعك.</div></footer>
@@ -84,12 +84,21 @@ footer{padding:22px 0;font-size:13px;color:#5b6b80}
 var KEY="nortiq-jadwal-thanawiya-v1";
 var rowsEl=document.getElementById("rows");
 var ar=function(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})};
+function toEn(v){return (v||"").replace(/[\u0660-\u0669]/g,function(d){return String("\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".indexOf(d))})}
+function parseDate(v){
+  v=toEn(v).trim(); if(!v) return null;
+  var m=v.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})$/);
+  if(!m) return null;
+  var d=+m[1],mo=+m[2],y=+m[3]; if(y<100)y+=2000;
+  var dt=new Date(y,mo-1,d); dt.setHours(0,0,0,0);
+  return isNaN(dt.getTime())?null:dt;
+}
 var DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 function addRow(name,date){
   var d=document.createElement("div");
   d.className="row";
   d.innerHTML='<div><label>المادة</label><input type="text" class="sub" placeholder="مثال: رياضيات" value="'+(name||"")+'"></div>'+
-              '<div><label>تاريخ الامتحان</label><input type="date" class="dt" value="'+(date||"")+'"></div>'+
+              '<div><label>تاريخ الامتحان</label><input type="text" class="dt" inputmode="numeric" placeholder="مثال: ٢٠/١٢/٢٠٢٦" value="'+(date||"")+'"></div>'+
               '<div style="flex:0 0 auto"><button class="x">امسح</button></div>';
   d.querySelector(".x").onclick=function(){d.remove();save()};
   rowsEl.appendChild(d);
@@ -98,8 +107,8 @@ function addRow(name,date){
 function read(){
   var out=[];
   rowsEl.querySelectorAll(".row").forEach(function(r){
-    var n=r.querySelector(".sub").value.trim(), dt=r.querySelector(".dt").value;
-    if(n&&dt) out.push({name:n,date:dt});
+    var n=r.querySelector(".sub").value.trim(), raw=r.querySelector(".dt").value.trim(), dt=parseDate(raw);
+    if(n&&dt) out.push({name:n,date:dt.getFullYear()+"-"+("0"+(dt.getMonth()+1)).slice(-2)+"-"+("0"+dt.getDate()).slice(-2),shown:raw});
   });
   return out;
 }
@@ -116,7 +125,7 @@ function load(){
 }
 function build(){
   var subs=read();
-  if(!subs.length){alert("اكتب مادة واحدة على الأقل وتاريخ امتحانها.");return}
+  if(!subs.length){alert("اكتب مادة واحدة على الأقل وتاريخ امتحانها بصيغة يوم/شهر/سنة.");return}
   var per=Math.max(1,Math.min(12,parseInt(document.getElementById("hours").value||"4",10)));
   var today=new Date(); today.setHours(0,0,0,0);
   var last=new Date(Math.max.apply(null,subs.map(function(s){return new Date(s.date).getTime()})));
