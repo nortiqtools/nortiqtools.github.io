@@ -1,0 +1,77 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متتبع الأقساط والالتزامات بالعربي | جدول أقساط وسداد | NortiQ</title>
+<meta name="description" content="متتبع الأقساط والالتزامات بالعربي: ملف Excel بيسجّل كل تقسيط وقرض وبطاقة، ويحسب المدفوع والمتبقي والالتزام الشهري وأقرب تاريخ لآخر قسط لوحده.">
+<link rel="canonical" href="https://nortiqtools.github.io/mottabe3-aqsat-ar/">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.75 "Noto Naskh Arabic",system-ui,Segoe UI,Arial,sans-serif;background:#f7f4fb;color:#221a2e}
+.w{max-width:780px;margin:0 auto;padding:0 18px}
+header{background:#5b2a86;color:#fff;padding:34px 0 30px}
+header h1{margin:0 0 10px;font-size:1.7rem;line-height:1.4}header p{margin:0;opacity:.95}
+section{padding:26px 0;border-bottom:1px solid #e2d6f0}
+h2{font-size:1.3rem;margin:0 0 12px;color:#44206b}
+p{margin:0 0 12px}ul{margin:0 0 12px;padding-inline-start:22px}li{margin-bottom:7px}
+.buy{display:inline-block;background:#5b2a86;color:#fff;text-decoration:none;padding:13px 26px;border-radius:10px;font-weight:700;font-size:1.05rem}
+.price{font-size:.95rem;color:#615a72;margin-top:8px}
+table{width:100%;border-collapse:collapse;margin:10px 0}td,th{border:1px solid #e2d6f0;padding:8px;text-align:right;font-size:.95rem}
+th{background:#efe6f8}
+.m{font-size:.9rem;color:#615a72}
+footer{padding:26px 0 40px;font-size:.9rem;color:#615a72}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>متتبع الأقساط والالتزامات — تعرف عليك كام، وفاضل كام، وإمتى</h1>
+<p>ملف Excel بالعربي بيسجّل كل تقسيط وقرض وبطاقة في مكان واحد، ويحسب المدفوع والمتبقي والالتزام الشهري لوحده.</p>
+</div></header>
+<div class="w">
+<section>
+<h2>المشكلة اللي بيحلها</h2>
+<p>الأقساط بتتوزع على جهات مختلفة: تقسيط من المتجر، بطاقة، قرض، تابي. كل واحد لوحده، فمش بتعرف انت عليك كام في الشهر ولا فاضل كام في كل واحد. الملف بيجمعهم في جدول واحد ويطلع منه أرقام تنفع: الالتزام الشهري، المتبقي، ونسبة اللي سددته.</p>
+<ul>
+<li>المدفوع لكل جهة = مجموع الدفعات اللي سجلتها لها.</li>
+<li>المتبقي = إجمالي الالتزام − المدفوع، والحالة بتتقلب لـ«خلص» لوحدها لما يوصل صفر.</li>
+<li>الالتزام الشهري = مجموع أقساط الالتزامات اللي لسه جارية.</li>
+<li>أقرب تاريخ لآخر قسط = أقرب تاريخ هتقفل فيه التزام من اللي لسه ماشية.</li>
+</ul>
+</section>
+<section>
+<h2>اللي جوه الملف</h2>
+<table>
+<tr><th>الشيت</th><th>فيه إيه</th></tr>
+<tr><td>الأقساط</td><td>٤٠ سطر: الجهة، النوع، إجمالي المبلغ، المقدم، عدد الأقساط، قيمة القسط، تاريخ أول وأخر قسط، والمدفوع والمتبقي والحالة بيتحسبوا لوحدهم.</td></tr>
+<tr><td>الدفعات</td><td>٣٠٠ سطر: كل دفعة دفعتها بتاريخها والجهة والمبلغ.</td></tr>
+<tr><td>لوحة المتابعة</td><td>إجمالي الالتزامات، المدفوع، المتبقي، نسبة السداد، الالتزام الشهري، عدد الالتزامات الجارية واللي خلصت، وأقرب تاريخ لآخر قسط.</td></tr>
+<tr><td>الإعدادات</td><td>العملة وعدد أيام التنبيه قبل الاستحقاق.</td></tr>
+<tr><td>التعليمات</td><td>الخطوات بالترتيب.</td></tr>
+</table>
+</section>
+<section>
+<h2>طريقة الاستخدام</h2>
+<ul>
+<li>١. افتح الملف في Excel، أو ارفعه على Google Drive وافتحه بـGoogle Sheets.</li>
+<li>٢. سطّر كل التزام مرة واحدة في شيت الأقساط: الجهة والمبلغ وعدد الأقساط وقيمتها وتواريخها.</li>
+<li>٣. سجّل كل دفعة بتدفعها في شيت الدفعات.</li>
+<li>٤. افتح لوحة المتابعة واقرا الأرقام: فاضل كام، والشهر بياخد كام منك.</li>
+</ul>
+<p>الخانات الصفراء بس هي اللي تتكتب، والباقي معادلات. مفيش ماكرو ومفيش حاجة بتتصل بالإنترنت.</p>
+</section>
+<section>
+<h2>أسئلة</h2>
+<p><strong>بيحسب فوايد القرض؟</strong> لأ. الملف بيسجّل الأقساط والدفعات ويحسب المتبقي من أرقامك، مش بيحسب فوايد ولا جدول إطفاء.</p>
+<p><strong>ينفع لتابي وتمارا والبطاقات؟</strong> أيوه، سطر لكل جهة، والنوع تكتبه زي ما تحب.</p>
+<p><strong>لو دفعت أكتر من القسط؟</strong> سجّل الدفعة بقيمتها، والمتبقي بيتحدّث، والحالة بتتحول لـ«خلص» لما يوصل صفر.</p>
+<p><strong>فيه مثال؟</strong> أيوه، نسخة فيها أربع التزامات و١٧ دفعة كمثال، ومعاها نسخة فاضية.</p>
+</section>
+<section>
+<h2>السعر</h2>
+<p class="price" style="font-size:1.4rem;font-weight:700;color:#44206b;margin:0 0 12px">٥ دولار — دفعة واحدة</p>
+<p><a class="buy" href="https://buy.stripe.com/7sY00b9dXgXofXz5Td1Nv34?client_reference_id=mottabe3-aqsat-ar" data-buy="1">اطلبه دلوقتي — ٥ دولار</a></p>
+<p class="price">دفعة واحدة، مفيش اشتراك. الدفع عبر Stripe بالدولار، وبعد الدفع بتوصل لصفحة التحميل على طول.</p>
+</section>
+<p class="m">أداة تنظيم للمدفوعات، مش نصيحة مالية. NortiQ Group LLC. منتج رقمي، مفيش حاجة بتتشحن.</p>
+</div>
+<footer><div>NortiQ Tools. جرّب الأدوات المجانية الأول لو لسه مش متأكد.</div></footer>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"],a.buy');if(a&&window.goatcounter&&goatcounter.count){goatcounter.count({path:"buy-click:"+location.pathname,title:"buy click",event:true})}});</script>
+<script data-goatcounter="https://nortiq-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
