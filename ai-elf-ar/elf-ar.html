@@ -3,7 +3,7 @@
 .top{background:#b3261e;color:#fff;padding:18px 0}h1{margin:0;font-size:1.5rem}.card{background:#fff;border:1px solid #f0d6cc;border-radius:12px;padding:14px 16px;margin:12px 0}
 label.o{display:inline-block;margin:4px 0 4px 12px}input[type=text],select,textarea{font:inherit;padding:7px;border:1px solid #d9b8ab;border-radius:8px}textarea{width:100%;min-height:170px}
 button{font:inherit;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;background:#b3261e;color:#fff;margin:2px 0 2px 4px}button.g{background:#f0e1da;color:#2a1d1d}
-.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.day{background:#fff;border:1px solid #f0d6cc;border-radius:12px;padding:12px}.day.dn{background:#eefaf3;border-color:#a8dcc0}.day b{color:#b3261e}.tag{display:inline-block;font-size:12px;background:#f7e8e2;border-radius:10px;padding:1px 8px;margin-left:4px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.day{background:#fff;border:1px solid #f0d6cc;border-radius:12px;padding:12px}.day.dn{background:#eefaf3;border-color:#a8dcc0}.day b{color:#b3261e}.tag{display:inline-block;font-size:12px;background:#f7e8e2;border-radius:10px;padding:1px 9px;margin:2px 0 2px 6px}
 h3{margin:0 0 8px;font-size:1.05rem}</style></head><body>
 <div class="top"><div class="w"><h1>ستوديو أفكار الإلف</h1><div>٥٩ فكرة مشهد. ٢٤ صباح متخططين بضغطة واحدة. بيشتغل أوفلاين، ومفيش حاجة بتترفع.</div></div></div>
 <div class="w"><div class="card"><h3>١. التجهيز</h3>
@@ -26,7 +26,7 @@ function shuffle(a,seed){a=a.slice();for(var i=a.length-1;i>0;i--){seed=(seed*93
 function build(){var p=pool();if(!p.length){alert("مفيش مشاهد مطابقة. علّم على حاجات أكتر.");return}
 if(p.length<24)alert("في "+p.length+" مشهد بس مطابق، فبعض الأيام هتتكرر. علّم على حاجات أكتر أو ارفع المجهود.");var o=shuffle(p,new Date().getTime()%100000),d=[];for(var i=0;i<24;i++)d.push(o[i%o.length]);ST.plan=d;ST.done={};save();draw()}
 function draw(){var h="";if(!ST.plan){return}ST.plan.forEach(function(ix,i){var x=SC[ix],dn=ST.done&&ST.done[i];
-h+='<div class="day'+(dn?" dn":"")+'"><b>'+ar(i+1)+' ديسمبر</b><br>'+x.t.replace(/الإلف/g,$("en").value||"الإلف")+'<br><span class="tag">'+SUP[x.s]+'</span><span class="tag">'+EFF[x.e]+'</span><br><button class="g" data-r="'+i+'">غيّر اليوم</button><label><input type="checkbox" data-d="'+i+'"'+(dn?" checked":"")+'> خلص</label></div>'});
+h+='<div class="day'+(dn?" dn":"")+'"><b>'+ar(i+1)+' ديسمبر</b><br>'+x.t.replace(/الإلف/g,$("en").value||"الإلف")+'<br><span class="tag">'+SUP[x.s]+'</span> <span class="tag">'+EFF[x.e]+'</span><br><button class="g" data-r="'+i+'">غيّر اليوم</button><label><input type="checkbox" data-d="'+i+'"'+(dn?" checked":"")+'> خلص</label></div>'});
 $("days").innerHTML=h}
 function ar(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
 $("go").onclick=build;
