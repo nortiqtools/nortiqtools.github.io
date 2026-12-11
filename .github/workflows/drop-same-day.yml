@@ -1,0 +1,50 @@
+name: drop-same-day
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Drop the same-day promise from the support line
+        run: |
+          python3 - <<'PY'
+          import os
+          PAIRS = [
+              ("we will send the files again the same day.", "we will send the files again."),
+              ("\u0648\u0647\u0646\u0628\u0639\u062a\u0647\u0645 \u0644\u0643 \u062a\u0627\u0646\u064a \u0641\u064a \u0646\u0641\u0633 \u0627\u0644\u064a\u0648\u0645.", "\u0648\u0647\u0646\u0628\u0639\u062a\u0647\u0645 \u0644\u0643 \u062a\u0627\u0646\u064a."),
+          ]
+          files = 0
+          edits = 0
+          for dp, dn, fn in os.walk('.'):
+              dn[:] = [d for d in dn if d != '.git']
+              for f in fn:
+                  if not f.endswith('.html'):
+                      continue
+                  p = os.path.join(dp, f)
+                  s = open(p, encoding='utf-8', errors='surrogateescape').read()
+                  old = s
+                  for a, b in PAIRS:
+                      if a in s:
+                          edits += s.count(a)
+                          s = s.replace(a, b)
+                  if s != old:
+                      open(p, 'w', encoding='utf-8', errors='surrogateescape').write(s)
+                      files += 1
+          print("files changed: %d" % files)
+          print("promises edited: %d" % edits)
+
+          PY
+      - name: Commit and push if anything changed
+        run: |
+          if git diff --quiet; then
+            echo "nothing to change, no commit made"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Support line: promise the files again, without a same-day commitment"
+          git push
