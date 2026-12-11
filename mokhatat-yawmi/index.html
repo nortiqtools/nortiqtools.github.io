@@ -1,0 +1,108 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مخطط يومي | نظّم يومك في ٥ دقايق الصبح</title>
+<meta name="description" content="مخطط يومي بالعربي: اكتب ٣ حاجات مهمة ومواعيدك، والصفحة تعمل لك جدول بالساعة من وقت ما تصحى لوقت ما تنام، وتطبعه أو تحفظه على الموبايل.">
+<link rel="canonical" href="https://nortiqtools.github.io/mokhatat-yawmi/">
+<script data-goatcounter="https://nortiq-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.8 "Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;color:#1c2430;background:#fff}
+.w{max-width:820px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(160deg,#123f4a,#1d6b5f);color:#fff;padding:34px 0 28px}
+.brand{font-weight:700;letter-spacing:.5px;opacity:.9;font-size:14px}
+h1{font-size:30px;line-height:1.35;margin:10px 0 12px}
+.lead{font-size:17px;margin:0;opacity:.96}
+section{padding:26px 0;border-bottom:1px solid #e6ecef}
+h2{font-size:22px;margin:0 0 14px;color:#123f4a}
+.card{background:#f5f9f8;border:1px solid #d7e3e0;border-radius:12px;padding:18px}
+label{display:block;font-weight:600;margin:10px 0 6px;font-size:15px}
+input[type=text],input[type=date],input[type=number],input[type=time],select{width:100%;padding:10px 12px;border:1px solid #b9c9c5;border-radius:8px;font:16px/1.4 inherit;background:#fff}
+.row{display:flex;gap:10px;align-items:flex-end;margin-bottom:8px;flex-wrap:wrap}
+.row>div{flex:1;min-width:150px}
+button{font:16px/1.2 inherit;border:0;border-radius:9px;padding:12px 18px;cursor:pointer}
+.p{background:#16a34a;color:#04210f;font-weight:800}
+.s{background:#e8f0ee;color:#123f4a;font-weight:700}
+.x{background:#fff;color:#b42318;border:1px solid #e4c4c0;padding:10px 12px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+th,td{border:1px solid #d7e3e0;padding:8px 10px;text-align:right;vertical-align:top}
+th{background:#eef6f3}
+.rest{background:#fbf7ec}
+.sum{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
+.sum div{background:#eef6f3;border-radius:10px;padding:10px 14px;font-size:15px}
+.sum b{display:block;font-size:20px;color:#123f4a}
+.note{font-size:14px;color:#5a6b62}
+footer{padding:22px 0;font-size:13px;color:#5b6b80}
+a{color:#1d6b5f}
+@media print{
+ body{font-size:12px}
+ .hero,.no-print,footer,.note{display:none!important}
+ section{border:0;padding:0}
+ table{font-size:11px}
+ th,td{padding:4px 6px}
+}
+</style></head><body>
+<header class="hero"><div class="w"><div class="brand">NORTIQ TOOLS</div><h1>مخطط يومي: نظّم يومك في ٥ دقايق الصبح</h1><p class="lead">اكتب ٣ حاجات مهمة لليوم، ومواعيدك، والحاجات اللي مطلعة عينك، والصفحة ترتب لك اليوم بالساعة من وقت ما تصحى لوقت ما تنام، وتطبعه على ورقة واحدة.</p></div></header>
+<div class="w">
+<section>
+<h2>اعمل مخطط يومك</h2>
+<div class="card no-print">
+<div class="row"><div><label for="d">التاريخ</label><input type="date" id="d"></div><div><label for="w">بتصحى الساعة</label><input type="time" id="w" value="07:00"></div><div><label for="s">بتنام الساعة</label><input type="time" id="s" value="23:00"></div></div>
+<label for="p1">أهم ٣ حاجات النهاردة</label>
+<input type="text" id="p1" placeholder="١. ">
+<input type="text" id="p2" placeholder="٢. " style="margin-top:8px">
+<input type="text" id="p3" placeholder="٣. " style="margin-top:8px">
+<label>مواعيد ثابتة عندها وقت</label>
+<div id="appts"></div>
+<button class="s" type="button" onclick="addAppt()">+ ضيف ميعاد</button>
+<label for="dr">حاجات مطلعة عينك النهاردة</label>
+<input type="text" id="dr" placeholder="مكالمة، مشوار، حاجة مؤجلة">
+<div style="margin-top:14px">
+<button class="p" type="button" onclick="build()">اعمل المخطط</button>
+<button class="s" type="button" onclick="window.print()">اطبع</button>
+<button class="x" type="button" onclick="clearAll()">امسح</button>
+</div>
+<p class="note">بيتحفظ في المتصفح بتاعك لوحده. مفيش حساب بتفتحه، ومفيش حاجة بتترفع من جهازك.</p>
+</div>
+<div id="out"></div>
+</section>
+<section>
+<h2>ليه مخطط بالساعة</h2>
+<p>أغلب المخططات بتفشل لأنها بتسيب اليوم كله مفتوح. لما تحدد الساعة اللي بتصحى فيها والساعة اللي بتنام فيها، اليوم بيتقسم لخانات صغيرة، وكل خانة ليها شغل واحد. الـ٣ حاجات المهمة بتتحط فوق عشان تشوفها قبل أي حاجة تانية، والمواعيد الثابتة بتقع في خانتها بالساعة، والباقي بتكتب فيه اللي حصل فعلًا.</p>
+<p>المخطط بيطلع جاهز للطباعة على ورقة واحدة، ولو كتبت فيه على الموبايل بيتحفظ ويرجع لك تاني لما تفتح الصفحة.</p>
+</section>
+</div>
+<script>
+var KEY="nq-dayplan-v1";
+function g(id){return document.getElementById(id)}
+function addAppt(t,v){var d=document.createElement("div");d.className="row";d.innerHTML='<div><input type="time" value="'+(t||"")+'"></div><div style="flex:2"><input type="text" placeholder="اسم الميعاد" value="'+(v||"").replace(/"/g,"&quot;")+'"></div>';g("appts").appendChild(d)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({d:g("d").value,w:g("w").value,s:g("s").value,p1:g("p1").value,p2:g("p2").value,p3:g("p3").value,dr:g("dr").value,a:[].map.call(g("appts").children,function(r){return [r.querySelectorAll("input")[0].value,r.querySelectorAll("input")[1].value]})}))}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o)return;["d","w","s","p1","p2","p3","dr"].forEach(function(k){if(o[k])g(k).value=o[k]});(o.a||[]).forEach(function(x){addAppt(x[0],x[1])})}catch(e){}}
+function clearAll(){try{localStorage.removeItem(KEY)}catch(e){}["p1","p2","p3","dr"].forEach(function(k){g(k).value=""});g("appts").innerHTML="";g("out").innerHTML="";addAppt("","")}
+function mins(t){var p=t.split(":");return (+p[0])*60+(+p[1]||0)}
+function hhmm(m){var h=Math.floor(m/60)%24,x=m%60;return (h<10?"0":"")+h+":"+(x<10?"0":"")+x}
+function build(){
+ save();
+ var w=mins(g("w").value||"07:00"),s=mins(g("s").value||"23:00");
+ if(s<=w)s+=24*60;
+ var appts=[].map.call(g("appts").children,function(r){return {t:r.querySelectorAll("input")[0].value,n:r.querySelectorAll("input")[1].value}}).filter(function(a){return a.t&&a.n});
+ var pri=[g("p1").value,g("p2").value,g("p3").value].filter(function(x){return x.trim()});
+ var html='<div class="card" style="margin-top:16px"><h2 style="margin-top:0">مخطط يوم '+(g("d").value||"")+'</h2>';
+ if(pri.length){html+='<div class="sum">'+pri.map(function(x,i){return '<div><b>'+(i+1)+'</b>'+x+'</div>'}).join("")+'</div>'}
+ html+='<table><thead><tr><th style="width:90px">الساعة</th><th>الشغل</th><th style="width:34%">كتبت إيه فعلًا</th></tr></thead><tbody>';
+ for(var m=w;m<s;m+=60){
+   var hits=appts.filter(function(a){var x=mins(a.t);if(x<w)x+=24*60;return x>=m&&x<m+60});
+   var cls=hits.length?"":(m-w>=8*60?"rest":"");
+   html+='<tr class="'+cls+'"><td>'+hhmm(m)+' - '+hhmm(m+60)+'</td><td>'+(hits.length?hits.map(function(a){return a.t+" "+a.n}).join("<br>"):"&nbsp;")+'</td><td>&nbsp;</td></tr>';
+ }
+ html+='</tbody></table>';
+ var dr=g("dr").value.trim();
+ if(dr)html+='<p class="note">مطلعة عينك: '+dr+'</p>';
+ html+='<p class="note">'+pri.length+' حاجات مهمة · '+appts.length+' مواعيد · '+Math.round((s-w)/60)+' ساعة في اليوم</p></div>';
+ g("out").innerHTML=html;
+}
+addAppt("","");load();if(g("d").value===""){g("d").value=new Date().toISOString().slice(0,10)}
+document.addEventListener("change",save);
+</script>
+<footer class="w"><a href="/">NortiQ Tools</a> · <a href="/products/">All products</a> · <a href="/free/">Free tools</a> · <a href="/store/">What is this store?</a><br>أداة مجانية بتشتغل في المتصفح. NortiQ Group LLC.</footer>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"],a.buy');if(a&&window.goatcounter&&goatcounter.count){goatcounter.count({path:"buy-click:"+location.pathname,title:"buy click",event:true})}});</script>
+</body></html>
