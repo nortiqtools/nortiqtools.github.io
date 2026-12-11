@@ -84,5 +84,5 @@ function build(){
 build();
 </script>
 <footer class="w"><a href="/">NortiQ Tools</a> · <a href="/products/">All products</a> · <a href="/free/">Free tools</a> · <a href="/store/">What is this store?</a><br>أداة مجانية بتشتغل في المتصفح. NortiQ Group LLC.</footer>
-<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"],a.buy');if(a&&window.goatcounter&&goatcounter.count){goatcounter.count({path:"buy-click:"+location.pathname,title:"buy click",event:true})}});</script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"],a.buy');if(a&&window.goatcounter&&goatcounter.count){var n=a.getAttribute("data-gc")||("buy-click:"+location.pathname);goatcounter.count({path:n,title:n,event:true})}});</script>
 </body></html>
