@@ -102,6 +102,7 @@ function build(){
 }
 addAppt("","");load();if(g("d").value===""){g("d").value=new Date().toISOString().slice(0,10)}
 document.addEventListener("change",save);
+build();
 </script>
 <footer class="w"><a href="/">NortiQ Tools</a> · <a href="/products/">All products</a> · <a href="/free/">Free tools</a> · <a href="/store/">What is this store?</a><br>أداة مجانية بتشتغل في المتصفح. NortiQ Group LLC.</footer>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"],a.buy');if(a&&window.goatcounter&&goatcounter.count){goatcounter.count({path:"buy-click:"+location.pathname,title:"buy click",event:true})}});</script>
