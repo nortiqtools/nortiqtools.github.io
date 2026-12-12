@@ -70,7 +70,8 @@ a{color:#1d6b5f}
 </section>
 </div>
 <script>
-function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function ar(n){return String(n)}
+function west(h){return h.replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-0x0660)})}
 var ROOMS={
 "المطبخ":["مسح البوتاجاز والشفاط من فوق","تنضيف الحوض ومسح الدولاب من بره","مسح الأرض بمية وصابون","تنضيف التلاجة من جوه ورمي القديم"],
 "الحمام":["تنضيف السيراميك والحوض بالمطهر","مسح المراية والخلاط","تنضيف الأرض والفواصل","تغيير الفوطة وتنضيف الشاور"],
@@ -102,7 +103,7 @@ function build(){
   html+='<tr><td>'+DAYS[i]+'</td><td>'+list+'</td></tr>';
  }
  html+='</tbody></table><p class="note">خطة عامة للترتيب. علّقها على التلاجة وعلّم على كل مهمة خلصت.</p></div>';
- document.getElementById("out").innerHTML=html;
+ document.getElementById("out").innerHTML=west(html);
 }
 build();
 </script>
