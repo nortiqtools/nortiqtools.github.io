@@ -90,12 +90,14 @@ function build(){
  var rooms=names.length?names.slice(0,n):DEFAULT.slice(0,n);
  while(rooms.length<n){rooms.push("أوضة "+(rooms.length+1))}
  var picks=d===2?[0,3]:d===3?[0,2,4]:d===4?[0,1,3,5]:d===5?[0,1,2,3,5]:[0,1,2,3,4,5];
+ var EXTRA={"أرضيات كل البيت":["مسح أو شفط الأرضيات في كل الأوض","الفواصل والحواف والسجاد","المداخل والسلالم"],"الشبابيك والمرايا":["مسح الشبابيك من جوه","المرايا والأبواب","الرفوف العالية والتراب"],"التلاجة والدولاب":["تفريغ التلاجة ومسحها","ترتيب الدولاب","رمي اللي منتهي أو مش مستخدم"]};
+ var order=rooms.concat(Object.keys(EXTRA)).slice(0,d);
  var html='<div class="card" style="margin-top:16px"><h2 style="margin-top:0">جدول أسبوع: '+ar(n)+' أوض × '+ar(d)+' أيام تنظيف</h2><div class="sum"><div><b>'+ar(d)+'</b>أيام تنظيف</div><div><b>'+ar(7-d)+'</b>أيام خفيفة</div><div><b>'+ar(n)+'</b>أوض</div></div><table><thead><tr><th style="width:90px">اليوم</th><th>المهمة الكبيرة</th></tr></thead><tbody>';
  var ri=0;
  for(var i=0;i<7;i++){
   if(picks.indexOf(i)<0){html+='<tr class="rest"><td>'+DAYS[i]+'</td><td>يوم خفيف: ١٠ دقايق ترتيب سريع بس</td></tr>';continue}
-  var room=rooms[ri%rooms.length]; ri++;
-  var tasks=(ROOMS[room]||["مسح التراب","ترتيب الحاجات","مسح الأرض"]).slice(0,3);
+  var room=order[ri%order.length]; ri++;
+  var tasks=(ROOMS[room]||EXTRA[room]||["مسح التراب","ترتيب الحاجات","مسح الأرض"]).slice(0,3);
   var list='<b>'+room+'</b><ul>';
   tasks.forEach(function(t){list+='<li>'+t+'</li>'});
   if(kids){list+='<li>شفط الأرضيات في الأوض اللي فيها حركة</li>'}
