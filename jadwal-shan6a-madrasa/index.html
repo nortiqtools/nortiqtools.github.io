@@ -1,0 +1,108 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحضير شنطة المدرسة | لستة كاملة حسب المرحلة ونوع المدرسة</title>
+<meta name="description" content="تحضير شنطة المدرسة بالعربي: اختار المرحلة ونوع المدرسة، والصفحة تعمل لستة كاملة بالأدوات والكراسات والأكل والنظافة، وتطبعها وتعلّم عليها.">
+<link rel="canonical" href="https://nortiqtools.github.io/jadwal-shan6a-madrasa/">
+<script data-goatcounter="https://nortiq-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.8 "Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;color:#1c2430;background:#fff}
+.w{max-width:820px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(160deg,#123f4a,#1d6b5f);color:#fff;padding:34px 0 28px}
+.brand{font-weight:700;letter-spacing:.5px;opacity:.9;font-size:14px}
+h1{font-size:30px;line-height:1.35;margin:10px 0 12px}
+.lead{font-size:17px;margin:0;opacity:.96}
+section{padding:26px 0;border-bottom:1px solid #e6ecef}
+h2{font-size:22px;margin:0 0 14px;color:#123f4a}
+.card{background:#f5f9f8;border:1px solid #d7e3e0;border-radius:12px;padding:18px}
+label{display:block;font-weight:600;margin:10px 0 6px;font-size:15px}
+input[type=text],input[type=date],input[type=number],input[type=time],select{width:100%;padding:10px 12px;border:1px solid #b9c9c5;border-radius:8px;font:16px/1.4 inherit;background:#fff}
+.row{display:flex;gap:10px;align-items:flex-end;margin-bottom:8px;flex-wrap:wrap}
+.row>div{flex:1;min-width:150px}
+button{font:16px/1.2 inherit;border:0;border-radius:9px;padding:12px 18px;cursor:pointer}
+.p{background:#16a34a;color:#04210f;font-weight:800}
+.s{background:#e8f0ee;color:#123f4a;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+th,td{border:1px solid #d7e3e0;padding:8px 10px;text-align:right;vertical-align:top}
+th{background:#eef6f3}
+.rest{background:#fbf7ec}
+.sum{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
+.sum div{background:#eef6f3;border-radius:10px;padding:10px 14px;font-size:15px}
+.sum b{display:block;font-size:20px;color:#123f4a}
+.note{font-size:14px;color:#5a6b62}
+footer{padding:22px 0;font-size:13px;color:#5b6b80}
+a{color:#1d6b5f}
+@media print{
+ body{font-size:12px}
+ .hero,.no-print,footer,.note{display:none!important}
+ section{border:0;padding:0}
+ table{font-size:11px}
+ th,td{padding:4px 6px}
+}
+</style>
+<script defer src='https://cloud.umami.is/script.js' data-website-id='4ce76d71-1bef-4513-b649-7fc60ad1e339'></script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/favicon-192.png"><meta property="og:image" content="https://nortiqtools.github.io/og.png"><meta name="twitter:card" content="summary_large_image"></head>
+<header class="hero"><div class="w"><div class="brand">NORTIQ TOOLS</div><h1>تحضير شنطة المدرسة: لستة كاملة تطبعها وتعلّم عليها</h1><p class="lead">اختار المرحلة ونوع المدرسة، والصفحة تعمل لستة شنطة كاملة بالأدوات والكراسات والأكل والنظافة، حسب اللي مدرستك بتطلبه، وتطبعها على ورقة واحدة.</p></div></header>
+<div class="w">
+<section>
+<h2>اعمل لستة شنطة المدرسة</h2>
+<div class="card no-print">
+<div class="row">
+<div><label for="stage">المرحلة</label><select id="stage"><option value="p" selected>ابتدائي</option><option value="m">إعدادي</option><option value="s">ثانوي</option></select></div>
+<div><label for="type">نوع المدرسة</label><select id="type"><option value="gov" selected>حكومي</option><option value="priv">خاص</option><option value="lang">لغات</option><option value="intl">دولي</option></select></div>
+<div><label for="days">أيام الدراسة في الأسبوع</label><select id="days"><option>5</option><option selected>6</option></select></div>
+<div><label for="bus">فيه باص أو مواصلات؟</label><select id="bus"><option value="n" selected>لأ</option><option value="y">أيوه</option></select></div>
+</div>
+<div style="margin-top:12px"><label for="who">اسم الطالب أو الطالبة (اختياري، يطبع على اللستة)</label><input type="text" id="who" placeholder="مثال: مريم"></div>
+<div style="margin-top:14px"><button class="p" type="button" onclick="build()">اعمل اللستة</button> <button class="s" type="button" onclick="window.print()">اطبع</button></div>
+<p class="note">اللستة بتتغيّر حسب المرحلة ونوع المدرسة. علّم على كل حاجة جبتها، وأي حاجة من غير علامة ضيفها لقايمة المشتريات.</p>
+</div>
+<div id="out"></div>
+</section>
+<section>
+<h2>إزاي اللستة بتتبني</h2>
+<p>اللستة مقسومة على ٦ خانات: الأدوات الكتابية، الكراسات والكتب، الشنطة والمقلمة، الأكل والشرب، النظافة، والزي والملابس. كل خانة فيها الحاجات اللي بتخلص أو بتضيع في أول الترم، وبتزيد أو تقل حسب المرحلة.</p>
+<p>الابتدائي بياخد أدوات أكتر وألوان وكراسات خط، والإعدادي والثانوي بياخدوا حاسبة ومسطرة هندسية وأقلام تحديد أكتر. لو المدرسة لغات أو دولي، اللستة بتزوّد الكتب الإنجليزية والقاموس الصغير، ولو فيه باص بتزوّد حاجة تتسلى في الطريق وحافظة للموبايل.</p>
+<p>بعد ما تجهّز الشنطة، اطبع اللستة وعلّقها في أوضة المذاكرة. ولو عايز تنظيم الوقت بعد كده، فيه <a href="/jadwal-mudakara-thanawiya/">جدول مذاكرة لحد الامتحان</a> بيعمل جدول يوم بيوم من موادك.</p>
+</section>
+<section>
+<h2>حاجات بتتنسى كل سنة</h2>
+<p>المقص والصمغ، الاستيكة والبراية، الكراسة اللي بتخلص في نص الترم، الشرابات الإضافية، وحافظة الأوراق اللي بتحمي الشهادات والأوراق الرسمية. والزمزمية: لو المدرسة مش بتوفر ماء، دي أول حاجة تتنسى.</p>
+<p class="note">اللستة اقتراحات عامة، والمدرسة بتحدد الكتب والزي الرسمي، فاسأل المدرسة الأول.</p>
+</section>
+</div>
+<script>
+function build(){
+ var stage=document.getElementById("stage").value, type=document.getElementById("type").value,
+     days=+document.getElementById("days").value, bus=document.getElementById("bus").value==="y",
+     who=document.getElementById("who").value.trim();
+ var L=[
+  ["أدوات كتابية",["6 أقلام رصاص","قلمين جاف أزرق وقلم أحمر","براية وأستيكة","مسطرة 30 سم","علبة ألوان خشب 12 لون","قلم تحديد (هايلايتر)"]],
+  ["كراسات وكتب",["كشاكيل المواد بعدد المواد","كراسة واجب","حافظة أوراق A4","كتب المدرسة والكراسات الخارجية"]],
+  ["الشنطة والمقلمة",["شنطة مناسبة للسن","مقلمة","زمزمية ماء","علبة أكل"]],
+  ["الأكل والشرب",["ساندويتش أو وجبة","فاكهة أو مكسرات","ماء كفاية لليوم"]],
+  ["النظافة",["مناديل ورق","جيل مطهر صغير","فوطة صغيرة أو مناديل مبللة"]],
+  ["الزي والملابس",["زي المدرسة","شرابات إضافية","حزام أو جاكيت حسب المدرسة"]]
+ ];
+ if(stage==="p"){L[0][1].push("كراسة خط","ألوان فلوماستر");L[1][1].push("كشكول رسم")}
+ if(stage==="m"){L[0][1].push("حاسبة صغيرة","أقلام تحديد 3 ألوان")}
+ if(stage==="s"){L[0][1].push("حاسبة علمية","مسطرة هندسية ومثلثات","أقلام تحديد 4 ألوان")}
+ if(type==="lang"||type==="intl"){L[1][1].push("كتب الإنجليزي الإضافية","قاموس صغير");L[0][1].push("كشكول إنجليزي سلك")}
+ if(type==="priv"||type==="intl"){L[5][1].push("جاكيت المدرسة الرسمي")}
+ if(bus){L[2][1].push("حافظة الموبايل","كتاب أو لعبة للطريق")}
+ if(days===6){L[3][1].push("أكل إضافي ليوم السبت")}
+ var total=0; L.forEach(function(c){total+=c[1].length});
+ var h='<div class="card" style="margin-top:16px"><h2 style="margin-top:0">لستة شنطة المدرسة'+(who?" - "+who:"")+'</h2><div class="sum"><div><b>'+total+'</b>حاجة في اللستة</div><div><b>'+L.length+'</b>خانات</div><div><b>'+days+'</b>أيام في الأسبوع</div></div>';
+ L.forEach(function(c){
+  h+='<h3 style="margin:16px 0 6px;color:#123f4a;font-size:18px">'+c[0]+'</h3><table><tbody>';
+  c[1].forEach(function(it){h+='<tr><td style="width:34px;text-align:center">☐</td><td>'+it+'</td></tr>'});
+  h+='</tbody></table>';
+ });
+ h+='<p class="note">علّم على اللي جبته. أي حاجة من غير علامة، ضيفها لقايمة المشتريات.</p></div>';
+ document.getElementById("out").innerHTML=h;
+}
+build();
+</script>
+<footer class="w"><a href="/">NortiQ Tools</a> · <a href="/products/">All products</a> · <a href="/free/">Free tools</a> · <a href="/store/">What is this store?</a><br>أداة مجانية بتشتغل في المتصفح. NortiQ Group LLC.</footer>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"],a.buy');if(a&&window.goatcounter&&goatcounter.count){var n=a.getAttribute("data-gc")||("buy-click:"+location.pathname);goatcounter.count({path:n,title:n,event:true})}});</script>
+</body></html>
+</body></html>
