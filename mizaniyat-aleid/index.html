@@ -70,7 +70,8 @@ a{color:#1d6b5f}
 </section>
 </div>
 <script>
-function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function ar(n){return String(n)}
+function west(h){return h.replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-0x0660)})}
 var CATS=[["هدايا","p1","توزّع على "+"عدد اللي هتشتري لهم"],["لبس العيد","p2","لبسك ولبس البيت"],["كحك وحلويات","p3","الكحك والبيتي فور وتوزيعات العيد"],["زيارات ومواصلات","p4","زيارات العيلة والانتقالات"],["احتياطي","p5","لأي حاجة طلعت في آخر لحظة"]];
 function money(x){return ar(Math.round(x).toLocaleString("en-US"))}
 function build(){
@@ -88,7 +89,7 @@ function build(){
  var gift=sum?total*ps[0]/sum:0, per=people?gift/people:0;
  if(per&&per<100){html+='<p class="note" style="color:#9a3412">نصيب الشخص من الهدايا '+money(per)+' جنيه. لو ده قليل على اللي ناوي تشتري لهم، قلّل عدد الهدايا أو زوّد نسبة الهدايا.</p>'}
  html+='<p class="note">الأرقام تقديرية وبتحسب على المبلغ اللي كتبته انت، مش على دخل حد.</p></div>';
- document.getElementById("out").innerHTML=html;
+ document.getElementById("out").innerHTML=west(html);
 }
 ["total","people","p1","p2","p3","p4","p5"].forEach(function(id){document.getElementById(id).addEventListener("input",build)});
 build();
