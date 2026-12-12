@@ -41,7 +41,7 @@ a{color:#1d6b5f}
 }
 </style>
 <script defer src='https://cloud.umami.is/script.js' data-website-id='4ce76d71-1bef-4513-b649-7fc60ad1e339'></script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/favicon-192.png"><meta property="og:image" content="https://nortiqtools.github.io/og.png"><meta name="twitter:card" content="summary_large_image"></head>
-<header class="hero"><div class="w"><div class="brand">NORTIQ TOOLS</div><h1>ميزانية العيد: خطّط للهدايا واللبس والزيارات قبل ما الفلوس تخلص</h1><p class="lead">اكتب المبلغ اللي معاك للعيد وعدد الناس اللي هتشتري لهم، والصفحة تقسّم المبلغ على الهدايا واللبس والحلويات والزيارات، وتقولك نصيب كل شخص والباقي.</p></div></header>
+<header class="hero"><div class="w"><div class="brand">NORTIQ TOOLS</div><h1>ميزانية العيد: خطّط للهدايا واللبس والزيارات قبل ما الفلوس تخلص</h1><p class="lead">اكتب المبلغ اللي معاك للعيد وعدد الناس اللي هتشتري لهم، والصفحة تقسّم المبلغ على الهدايا واللبس والحلويات والزيارات، وتقولك نصيب كل شخص من الهدايا والباقي.</p></div></header>
 <div class="w">
 <section>
 <h2>اعمل ميزانية العيد</h2>
@@ -58,7 +58,7 @@ a{color:#1d6b5f}
 <div><label for="p5">احتياطي (%)</label><input type="number" id="p5" value="15" min="0" max="100"></div>
 </div>
 <div style="margin-top:14px"><button class="p" type="button" onclick="build()">احسب الميزانية</button> <button class="s" type="button" onclick="window.print()">اطبع</button></div>
-<p class="note">النسب بتتظبط على ١٠٠٪. لو مجموعها أكتر أو أقل، الصفحة بتقولك وتوزّع على قد المجموع.</p>
+<p class="note">النسب بتتظبط على ١٠٠٪. لو مجموعها أكتر أو أقل، الصفحة بتقولك وبتوزّع على قد المجموع.</p>
 </div>
 <div id="out"></div>
 </section>
@@ -66,13 +66,13 @@ a{color:#1d6b5f}
 <h2>إزاي بتتوزّع ميزانية العيد</h2>
 <p>العيد فيه أربع مصاريف بتاكل الفلوس: الهدايا، لبس العيد، الكحك والحلويات، والزيارات والمواصلات. أغلب الناس بتقسم المبلغ على المزاج، وبعد تالت يوم بتبقى خلصت. الصفحة دي بتقسّم المبلغ قبل ما تصرف، وبتقولك نصيب كل شخص من الهدايا قبل ما تدخل تشتري.</p>
 <p>التوزيع الافتراضي ٣٥٪ هدايا، ٢٥٪ لبس، ١٥٪ حلويات، ١٠٪ زيارات ومواصلات، و١٥٪ احتياطي لأي حاجة طلعت في آخر لحظة. غيّر النسب براحتك، الأرقام بتتحدّث على طول.</p>
-<p>لو المبلغ اللي فاضل للهدايا أقل من نصيب معقول للفرد، الصفحة بتنبهك قبل ما تشتري. ولو عايز متابعة الشهر كله مش العيد بس، فيه <a href="/egypt-arabic-monthly-budget-gameya/">شيت ميزانية شهرية بالعربي</a> فيه خانة للجمعية والأقساط.</p>
+<p>لو المبلغ اللي فاضل للهدايا أقل من نصيب معقول للفرد، الصفحة بتنبهك قبل ما تشتري. ولو عايز متابعة الشهر كله مش العيد بس، فيه <a href="/egypt-arabic-monthly-budget-gameya/">شيت ميزانية شهرية بالعربي</a> بخانة للجمعية والأقساط.</p>
 </section>
 </div>
 <script>
 function ar(n){return String(n)}
 function west(h){return h.replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-0x0660)})}
-var CATS=[["هدايا","p1","توزّع على "+"عدد اللي هتشتري لهم"],["لبس العيد","p2","لبسك ولبس البيت"],["كحك وحلويات","p3","الكحك والبيتي فور وتوزيعات العيد"],["زيارات ومواصلات","p4","زيارات العيلة والانتقالات"],["احتياطي","p5","لأي حاجة طلعت في آخر لحظة"]];
+var CATS=[["هدايا","p1","بتتوزّع على عدد اللي هتشتري لهم"],["لبس العيد","p2","لبسك ولبس البيت"],["كحك وحلويات","p3","الكحك والبيتي فور وتوزيعات العيد"],["زيارات ومواصلات","p4","زيارات العيلة والانتقالات"],["احتياطي","p5","لأي حاجة طلعت في آخر لحظة"]];
 function money(x){return ar(Math.round(x).toLocaleString("en-US"))}
 function build(){
  var total=+document.getElementById("total").value||0, people=+document.getElementById("people").value||1;
