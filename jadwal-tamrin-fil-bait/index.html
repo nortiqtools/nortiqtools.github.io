@@ -49,7 +49,7 @@ a{color:#1d6b5f}
 <div style="margin-top:14px"><button class="p" type="button" onclick="build()">اعمل الجدول</button> <button class="s" type="button" onclick="window.print()">اطبع</button></div>
 <p class="note">كل التمارين بوزن الجسم، من غير أدوات ولا جيم. لو حسيت بألم في أي حركة وقفها.</p>
 </div>
-<div id="out"></div>
+
 </section>
 <section>
 <h2>إزاي الجدول بيتبني</h2>
@@ -70,13 +70,13 @@ function build(){
  var picks=d===2?[0,3]:d===3?[0,2,4]:d===4?[0,2,4,6]:d===5?[0,1,2,4,5]:[0,1,2,3,4,5];
  var html='<div class="card" style="margin-top:16px"><h2 style="margin-top:0">جدول أسبوع: '+d+' أيام × '+m+' دقيقة</h2><div class="sum"><div><b>'+d+'</b>أيام تمرين</div><div><b>'+(7-d)+'</b>أيام راحة</div><div><b>'+m+'</b>دقيقة للحصة</div></div><table><thead><tr><th style="width:90px">اليوم</th><th>الحصة</th></tr></thead><tbody>';
  for(var i=0;i<7;i++){
-   if(picks.indexOf(i)<0){html+='<tr class="rest"><td>'+DAYS[i]+'</td><td>راحة أو مشي ٢٠ دقيقة</td></tr>';continue}
-   var group=(i%2===0)?"lower":"upper";
-   var ex=LIB[group].slice(0,4).concat(LIB.core.slice(0,1));
-   var list='<b>تسخين ٣ دقايق:</b> مشي في المكان ودوران الكتفين والركبتين.<ul>';
-   ex.forEach(function(e){list+='<li>'+e[0]+' — '+sc.sets+' مجموعات × '+sc.reps+' <span class="note">('+e[1]+')</span></li>'});
-   list+='<li>تهدئة: وقوف وشد عضلات ٣٠ ثانية لكل عضلة</li></ul>';
-   html+='<tr><td>'+DAYS[i]+'</td><td>'+list+'</td></tr>';
+ if(picks.indexOf(i)<0){html+='<tr class="rest"><td>'+DAYS[i]+'</td><td>راحة أو مشي ٢٠ دقيقة</td></tr>';continue}
+ var group=(i%2===0)?"lower":"upper";
+ var ex=LIB[group].slice(0,4).concat(LIB.core.slice(0,1));
+ var list='<b>تسخين ٣ دقايق:</b> مشي في المكان ودوران الكتفين والركبتين.<ul>';
+ ex.forEach(function(e){list+='<li>'+e[0]+' — '+sc.sets+' مجموعات × '+sc.reps+' <span class="note">('+e[1]+')</span></li>'});
+ list+='<li>تهدئة: وقوف وشد عضلات ٣٠ ثانية لكل عضلة</li></ul>';
+ html+='<tr><td>'+DAYS[i]+'</td><td>'+list+'</td></tr>';
  }
  html+='</tbody></table><p class="note">دي خطة عامة، مش بديل عن رأي دكتور أو مدرّب. سجّل اللي عملته في <a href="/mottabe3-wezn-tamarin-ar/">متتبع الوزن والتمرين</a>.</p></div>';
  document.getElementById("out").innerHTML=html;

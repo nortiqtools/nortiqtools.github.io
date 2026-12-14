@@ -56,7 +56,7 @@ a{color:#1d6b5f}
 <div style="margin-top:14px"><button class="p" type="button" onclick="build()">اعمل اللستة</button> <button class="s" type="button" onclick="window.print()">اطبع</button></div>
 <p class="note">اللستة بتتغيّر حسب المرحلة ونوع المدرسة. علّم على كل حاجة جبتها، وأي حاجة من غير علامة ضيفها لقايمة المشتريات.</p>
 </div>
-<div id="out"></div>
+
 </section>
 <section>
 <h2>إزاي اللستة بتتبني</h2>
@@ -73,15 +73,15 @@ a{color:#1d6b5f}
 <script>
 function build(){
  var stage=document.getElementById("stage").value, type=document.getElementById("type").value,
-     days=+document.getElementById("days").value, bus=document.getElementById("bus").value==="y",
-     who=document.getElementById("who").value.trim();
+ days=+document.getElementById("days").value, bus=document.getElementById("bus").value==="y",
+ who=document.getElementById("who").value.trim();
  var L=[
-  ["أدوات كتابية",["6 أقلام رصاص","قلمين جاف أزرق وقلم أحمر","براية وأستيكة","مسطرة 30 سم","علبة ألوان خشب 12 لون","قلم تحديد (هايلايتر)"]],
-  ["كراسات وكتب",["كشاكيل المواد بعدد المواد","كراسة واجب","حافظة أوراق A4","كتب المدرسة والكراسات الخارجية"]],
-  ["الشنطة والمقلمة",["شنطة مناسبة للسن","مقلمة","زمزمية ماء","علبة أكل"]],
-  ["الأكل والشرب",["ساندويتش أو وجبة","فاكهة أو مكسرات","ماء كفاية لليوم"]],
-  ["النظافة",["مناديل ورق","جيل مطهر صغير","فوطة صغيرة أو مناديل مبللة"]],
-  ["الزي والملابس",["زي المدرسة","شرابات إضافية","حزام أو جاكيت حسب المدرسة"]]
+ ["أدوات كتابية",["6 أقلام رصاص","قلمين جاف أزرق وقلم أحمر","براية وأستيكة","مسطرة 30 سم","علبة ألوان خشب 12 لون","قلم تحديد (هايلايتر)"]],
+ ["كراسات وكتب",["كشاكيل المواد بعدد المواد","كراسة واجب","حافظة أوراق A4","كتب المدرسة والكراسات الخارجية"]],
+ ["الشنطة والمقلمة",["شنطة مناسبة للسن","مقلمة","زمزمية ماء","علبة أكل"]],
+ ["الأكل والشرب",["ساندويتش أو وجبة","فاكهة أو مكسرات","ماء كفاية لليوم"]],
+ ["النظافة",["مناديل ورق","جيل مطهر صغير","فوطة صغيرة أو مناديل مبللة"]],
+ ["الزي والملابس",["زي المدرسة","شرابات إضافية","حزام أو جاكيت حسب المدرسة"]]
  ];
  if(stage==="p"){L[0][1].push("كراسة خط","ألوان فلوماستر");L[1][1].push("كشكول رسم")}
  if(stage==="m"){L[0][1].push("حاسبة صغيرة","أقلام تحديد 3 ألوان")}
@@ -93,9 +93,9 @@ function build(){
  var total=0; L.forEach(function(c){total+=c[1].length});
  var h='<div class="card" style="margin-top:16px"><h2 style="margin-top:0">لستة شنطة المدرسة'+(who?" - "+who:"")+'</h2><div class="sum"><div><b>'+total+'</b>حاجة في اللستة</div><div><b>'+L.length+'</b>خانات</div><div><b>'+days+'</b>أيام في الأسبوع</div></div>';
  L.forEach(function(c){
-  h+='<h3 style="margin:16px 0 6px;color:#123f4a;font-size:18px">'+c[0]+'</h3><table><tbody>';
-  c[1].forEach(function(it){h+='<tr><td style="width:34px;text-align:center">☐</td><td>'+it+'</td></tr>'});
-  h+='</tbody></table>';
+ h+='<h3 style="margin:16px 0 6px;color:#123f4a;font-size:18px">'+c[0]+'</h3><table><tbody>';
+ c[1].forEach(function(it){h+='<tr><td style="width:34px;text-align:center">☐</td><td>'+it+'</td></tr>'});
+ h+='</tbody></table>';
  });
  h+='<p class="note">علّم على اللي جبته. أي حاجة من غير علامة، ضيفها لقايمة المشتريات.</p></div>';
  document.getElementById("out").innerHTML=h;

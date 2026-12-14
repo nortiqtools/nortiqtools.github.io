@@ -55,7 +55,7 @@ a{color:#1d6b5f}
 <div style="margin-top:14px"><button class="p" type="button" onclick="build()">اعمل الجدول</button> <button class="s" type="button" onclick="window.print()">اطبع</button></div>
 <p class="note">كل يوم تنظيف فيه مهمة كبيرة واحدة بس، والباقي ترتيب سريع في ١٠ دقايق. مفيش يوم بياخد منك أكتر من ساعة.</p>
 </div>
-<div id="out"></div>
+
 </section>
 <section>
 <h2>إزاي الجدول بيتبني</h2>
@@ -85,8 +85,8 @@ var DEFAULT=["المطبخ","الحمام","أوضة النوم","الصالة",
 var DAYS=["السبت","الأحد","الاتنين","التلات","الأربع","الخميس","الجمعة"];
 function build(){
  var n=+document.getElementById("rooms").value, d=+document.getElementById("days").value,
-     kids=document.getElementById("kids").value==="y",
-     names=document.getElementById("names").value.split(/[،,]/).map(function(s){return s.trim()}).filter(Boolean);
+ kids=document.getElementById("kids").value==="y",
+ names=document.getElementById("names").value.split(/[،,]/).map(function(s){return s.trim()}).filter(Boolean);
  var rooms=names.length?names.slice(0,n):DEFAULT.slice(0,n);
  while(rooms.length<n){rooms.push("أوضة "+(rooms.length+1))}
  var picks=d===2?[0,3]:d===3?[0,2,4]:d===4?[0,1,3,5]:d===5?[0,1,2,3,5]:[0,1,2,3,4,5];
@@ -95,14 +95,14 @@ function build(){
  var html='<div class="card" style="margin-top:16px"><h2 style="margin-top:0">جدول أسبوع: '+ar(n)+' أوض × '+ar(d)+' أيام تنظيف</h2><div class="sum"><div><b>'+ar(d)+'</b>أيام تنظيف</div><div><b>'+ar(7-d)+'</b>أيام خفيفة</div><div><b>'+ar(n)+'</b>أوض</div></div><table><thead><tr><th style="width:90px">اليوم</th><th>المهمة الكبيرة</th></tr></thead><tbody>';
  var ri=0;
  for(var i=0;i<7;i++){
-  if(picks.indexOf(i)<0){html+='<tr class="rest"><td>'+DAYS[i]+'</td><td>يوم خفيف: ١٠ دقايق ترتيب سريع بس</td></tr>';continue}
-  var room=order[ri%order.length]; ri++;
-  var tasks=(ROOMS[room]||EXTRA[room]||["مسح التراب","ترتيب الحاجات","مسح الأرض"]).slice(0,3);
-  var list='<b>'+room+'</b><ul>';
-  tasks.forEach(function(t){list+='<li>'+t+'</li>'});
-  if(kids){list+='<li>شفط الأرضيات في الأوض اللي فيها حركة</li>'}
-  list+='<li class="note">١٠ دقايق ترتيب سريع في باقي البيت</li></ul>';
-  html+='<tr><td>'+DAYS[i]+'</td><td>'+list+'</td></tr>';
+ if(picks.indexOf(i)<0){html+='<tr class="rest"><td>'+DAYS[i]+'</td><td>يوم خفيف: ١٠ دقايق ترتيب سريع بس</td></tr>';continue}
+ var room=order[ri%order.length]; ri++;
+ var tasks=(ROOMS[room]||EXTRA[room]||["مسح التراب","ترتيب الحاجات","مسح الأرض"]).slice(0,3);
+ var list='<b>'+room+'</b><ul>';
+ tasks.forEach(function(t){list+='<li>'+t+'</li>'});
+ if(kids){list+='<li>شفط الأرضيات في الأوض اللي فيها حركة</li>'}
+ list+='<li class="note">١٠ دقايق ترتيب سريع في باقي البيت</li></ul>';
+ html+='<tr><td>'+DAYS[i]+'</td><td>'+list+'</td></tr>';
  }
  html+='</tbody></table><p class="note">خطة عامة للترتيب. علّقها على التلاجة وعلّم على كل مهمة خلصت.</p></div>';
  document.getElementById("out").innerHTML=west(html);

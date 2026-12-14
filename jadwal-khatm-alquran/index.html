@@ -49,7 +49,7 @@ a{color:#1d6b5f}
 <div style="margin-top:14px"><button class="p" type="button" onclick="build()">اعمل الخطة</button> <button class="s" type="button" onclick="window.print()">اطبع</button></div>
 <p class="note">الخطة بتتحسب بالأرباع: كل جزء ٨ أرباع، والقرآن ٣٠ جزء يعني ٢٤٠ ربع.</p>
 </div>
-<div id="out"></div>
+
 </section>
 <section>
 <h2>إزاي بتتحسب</h2>
@@ -73,10 +73,10 @@ function build(){
  var html='<div class="card" style="margin-top:16px"><h2 style="margin-top:0">خطة ختم في '+days+' يوم</h2><div class="sum"><div><b>'+total+'</b>ربع باقي</div><div><b>'+per+'</b>ربع في اليوم</div><div><b>'+start+'</b>جزء البداية</div></div><table><thead><tr><th style="width:70px">اليوم</th><th style="width:120px">التاريخ</th><th>من</th><th>لحد</th></tr></thead><tbody>';
  var q=firstQ;
  for(var i=0;i<days&&q<240;i++){
-   var a=q,b=Math.min(q+per,240)-1;
-   var dt=new Date(d0.getTime()+i*86400000);
-   html+='<tr><td>'+(i+1)+'</td><td>'+dt.getDate()+"/"+(dt.getMonth()+1)+'</td><td>'+label(a)+'</td><td>'+label(b)+'</td></tr>';
-   q=b+1;
+ var a=q,b=Math.min(q+per,240)-1;
+ var dt=new Date(d0.getTime()+i*86400000);
+ html+='<tr><td>'+(i+1)+'</td><td>'+dt.getDate()+"/"+(dt.getMonth()+1)+'</td><td>'+label(a)+'</td><td>'+label(b)+'</td></tr>';
+ q=b+1;
  }
  html+='</tbody></table><p class="note">آخر يوم: '+label(239)+' · الإجمالي '+(240-firstQ)+' ربع في '+days+' يوم.</p></div>';
  g("out").innerHTML=html;

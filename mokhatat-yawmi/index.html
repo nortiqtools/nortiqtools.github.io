@@ -52,7 +52,7 @@ a{color:#1d6b5f}
 <input type="text" id="p2" placeholder="٢. " style="margin-top:8px">
 <input type="text" id="p3" placeholder="٣. " style="margin-top:8px">
 <label>مواعيد ثابتة عندها وقت</label>
-<div id="appts"></div>
+
 <button class="s" type="button" onclick="addAppt()">+ ضيف ميعاد</button>
 <label for="dr">حاجات مطلعة عينك النهاردة</label>
 <input type="text" id="dr" placeholder="مكالمة، مشوار، حاجة مؤجلة">
@@ -63,7 +63,7 @@ a{color:#1d6b5f}
 </div>
 <p class="note">بيتحفظ في المتصفح بتاعك لوحده. مفيش حساب بتفتحه، ومفيش حاجة بتترفع من جهازك.</p>
 </div>
-<div id="out"></div>
+
 </section>
 <section>
 <h2>ليه مخطط بالساعة</h2>
@@ -90,9 +90,9 @@ function build(){
  if(pri.length){html+='<div class="sum">'+pri.map(function(x,i){return '<div><b>'+(i+1)+'</b>'+x+'</div>'}).join("")+'</div>'}
  html+='<table><thead><tr><th style="width:90px">الساعة</th><th>الشغل</th><th style="width:34%">كتبت إيه فعلًا</th></tr></thead><tbody>';
  for(var m=w;m<s;m+=60){
-   var hits=appts.filter(function(a){var x=mins(a.t);if(x<w)x+=24*60;return x>=m&&x<m+60});
-   var cls=hits.length?"":(m-w>=8*60?"rest":"");
-   html+='<tr class="'+cls+'"><td>'+hhmm(m)+' - '+hhmm(m+60)+'</td><td>'+(hits.length?hits.map(function(a){return a.t+" "+a.n}).join("<br>"):"&nbsp;")+'</td><td>&nbsp;</td></tr>';
+ var hits=appts.filter(function(a){var x=mins(a.t);if(x<w)x+=24*60;return x>=m&&x<m+60});
+ var cls=hits.length?"":(m-w>=8*60?"rest":"");
+ html+='<tr class="'+cls+'"><td>'+hhmm(m)+' - '+hhmm(m+60)+'</td><td>'+(hits.length?hits.map(function(a){return a.t+" "+a.n}).join("<br>"):"&nbsp;")+'</td><td>&nbsp;</td></tr>';
  }
  html+='</tbody></table>';
  var dr=g("dr").value.trim();

@@ -60,7 +60,7 @@ a{color:#1d6b5f}
 <div style="margin-top:14px"><button class="p" type="button" onclick="build()">احسب الميزانية</button> <button class="s" type="button" onclick="window.print()">اطبع</button></div>
 <p class="note">النسب بتتظبط على ١٠٠٪. لو مجموعها أكتر أو أقل، الصفحة بتقولك وبتوزّع على قد المجموع.</p>
 </div>
-<div id="out"></div>
+
 </section>
 <section>
 <h2>إزاي بتتوزّع ميزانية العيد</h2>
@@ -82,8 +82,8 @@ function build(){
  if(sum!==100){html+='<p class="note" style="color:#9a3412">مجموع النسب اللي كتبتها '+ar(sum)+'٪ مش ١٠٠٪، فالمبالغ تحت محسوبة على قد مجموعك.</p>'}
  html+='<table><thead><tr><th>البند</th><th style="width:70px">النسبة</th><th style="width:110px">المبلغ</th><th>ملاحظة</th></tr></thead><tbody>';
  CATS.forEach(function(c,i){
-  var amt=sum?total*ps[i]/sum:0;
-  html+='<tr><td>'+c[0]+'</td><td>'+ar(ps[i])+'٪</td><td>'+money(amt)+'</td><td class="note">'+c[2]+'</td></tr>';
+ var amt=sum?total*ps[i]/sum:0;
+ html+='<tr><td>'+c[0]+'</td><td>'+ar(ps[i])+'٪</td><td>'+money(amt)+'</td><td class="note">'+c[2]+'</td></tr>';
  });
  html+='</tbody></table>';
  var gift=sum?total*ps[0]/sum:0, per=people?gift/people:0;
