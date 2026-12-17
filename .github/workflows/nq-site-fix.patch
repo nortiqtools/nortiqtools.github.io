@@ -1,0 +1,91 @@
+diff --git a/cod-calculator-ar/index.html b/cod-calculator-ar/index.html
+index 0c8a36a..c827e81 100644
+--- a/cod-calculator-ar/index.html
++++ b/cod-calculator-ar/index.html
+@@ -1,12 +1,13 @@
+ <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+-<title>حاسبة أرباح الدفع عند الاستلام — الربح الحقيقي للطلب الواحد ونسبة الرفض اللي عندها تتعادل</title>
+-<meta name="description" content="اكتب أرقامك، وشوف ربحك الحقيقي بعد الشحن والرفض — النتيجة بتتحدث وانت بتكتب.">
++<title>حاسبة صافي الربح للدفع عند الاستلام - ربح الطلب بعد الشحن والرفض</title>
++<meta name="description" content="احسب صافي ربح الطلب الواحد بالدفع عند الاستلام بعد تكلفة المنتج والشحن والرفض، واعرف نسبة الرفض اللي عندها بتتعادل.">
+ <link rel="canonical" href="https://nortiqtools.github.io/cod-calculator-ar/">
+-<meta property="og:type" content="website"><meta property="og:title" content="حاسبة أرباح الدفع عند الاستلام">
+-<meta property="og:description" content="اكتب أرقامك، وشوف ربحك الحقيقي بعد الشحن والرفض — النتيجة بتتحدث وانت بتكتب."><meta property="og:url" content="https://nortiqtools.github.io/cod-calculator-ar/">
++<meta property="og:type" content="website"><meta property="og:title" content="حاسبة صافي الربح للدفع عند الاستلام">
++<meta property="og:description" content="احسب صافي ربح الطلب الواحد بالدفع عند الاستلام بعد تكلفة المنتج والشحن والرفض، واعرف نسبة الرفض اللي عندها بتتعادل."><meta property="og:url" content="https://nortiqtools.github.io/cod-calculator-ar/">
+ <script data-goatcounter="https://nortiq-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "حاسبة أرباح الدفع عند الاستلام", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "url": "https://nortiqtools.github.io/cod-calculator-ar/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "اكتب أرقامك، وشوف ربحك الحقيقي بعد الشحن والرفض — النتيجة بتتحدث وانت بتكتب.", "inLanguage": "ar", "isAccessibleForFree": true}</script>
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"حاسبة صافي الربح للدفع عند الاستلام","alternateName":"حاسبة أرباح الدفع عند الاستلام","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","url":"https://nortiqtools.github.io/cod-calculator-ar/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"احسب صافي ربح الطلب الواحد بالدفع عند الاستلام بعد تكلفة المنتج والشحن والرفض، واعرف نسبة الرفض اللي عندها بتتعادل.","inLanguage":"ar","isAccessibleForFree":true}</script>
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"إزاي بيتحسب ربح الدفع عند الاستلام؟","acceptedAnswer":{"@type":"Answer","text":"بتاخد سعر البيع وتخصم منه تكلفة المنتج والتغليف والشحن اللي بتدفعه لو الطلب اتسلّم ورسوم التحصيل، واللي يفضل هو ربح الطلب المسلّم. بأرقام المثال في الصفحة، 250 ناقص 90 و8 و60 وعمولة 1% يعني 2.50، يفضل 89.50."}},{"@type":"Question","name":"بنسبة رفض كام بتتعادل؟","acceptedAnswer":{"@type":"Answer","text":"نسبة الرفض اللي عندها بتتعادل هي ربح الطلب المسلّم مقسوم على الربح ده زائد خسارة الطلب المرفوض. في المثال، 89.50 على 89.50 + 57 = 61.1%، فأي رفض أعلى من كده بيخسّر."}},{"@type":"Question","name":"الحساب شامل شحن الإرجاع للطلبات المرفوضة؟","acceptedAnswer":{"@type":"Answer","text":"أيوه. الشحن اللي بتدفعه لما العميل يرفض، والتغليف اللي بيتاكل، والجزء اللي مش هتقدر تسترده من تكلفة المنتج، كلهم خسارة الطلب المرفوض. في المثال 40 شحن إرجاع و8 تغليف و10% من 90، يعني 57 لكل طلب مرفوض."}}]}</script>
+ <style>
+ *{box-sizing:border-box}
+ body{margin:0;font:16px/1.6 "Noto Naskh Arabic",system-ui,Segoe UI,Arial,sans-serif;color:#141a22;background:#fff}
+@@ -53,8 +54,8 @@ td.eq{text-align:left;font-variant-numeric:tabular-nums}
+ .offer .of{font-size:.84rem;color:#4b5765;margin:12px 0 0}
+ .offer .buy{display:inline-block;background:#22c55e;color:#04210f;padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none}
+ @media(max-width:520px){.offer{padding:14px}}
+-</style><script defer src='https://cloud.umami.is/script.js' data-website-id='4ce76d71-1bef-4513-b649-7fc60ad1e339'></script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/favicon-192.png"><meta property="og:image" content="https://nortiqtools.github.io/og.png"><meta name="twitter:card" content="summary_large_image"></head><body>
+-<header><div class="w"><h1>حاسبة أرباح الدفع عند الاستلام</h1><p class="sub">اكتب أرقامك، وشوف ربحك الحقيقي بعد الشحن والرفض — النتيجة بتتحدث وانت بتكتب.</p></div></header>
++.formula{font-size:.95rem;background:#f2f5f9;border-radius:8px;padding:10px 12px;margin:8px 0 0;overflow-x:auto;font-family:ui-monospace,Menlo,Consolas,monospace}</style><script defer src='https://cloud.umami.is/script.js' data-website-id='4ce76d71-1bef-4513-b649-7fc60ad1e339'></script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/favicon-192.png"><meta property="og:image" content="https://nortiqtools.github.io/og.png"><meta name="twitter:card" content="summary_large_image"></head><body>
++<header><div class="w"><h1>حاسبة صافي الربح للدفع عند الاستلام</h1><p class="sub">حاسبة صافي الربح للدفع عند الاستلام بتوريك ربح الطلب الواحد الحقيقي بعد تكلفة المنتج والشحن والرفض. اكتب أرقامك، والنتيجة بتتحدث وانت بتكتب، وبتشوف كمان نسبة الرفض اللي عندها بتتعادل.</p></div></header>
+ <main class="w">
+ <div class="grid"><label class="f"><span>سعر البيع للعميل</span><input id="price" type="number" inputmode="decimal" step="any" min="0" value="250"></label>
+ <label class="f"><span>تكلفة المنتج</span><input id="cost" type="number" inputmode="decimal" step="any" min="0" value="90"></label>
+@@ -86,9 +87,11 @@ td.eq{text-align:left;font-variant-numeric:tabular-nums}
+     <li>نسخة مصر بالجنيه، ونسخة الخليج بالدرهم، ونسخة فاضية تكتب فيها أرقامك. الأسماء والأرقام في النسخ دي أمثلة بس.</li>
+   </ul>
+   <p class="op"><span class="pr">$19.99</span> دفعة واحدة، من غير اشتراك شهري</p>
+-  <p><a class="buy" data-gc="buy-cod-calculator-ar" data-umami-event="buy-click" href="https://buy.stripe.com/3cI28j9dX9uWaDf81l1Nv2u?utm_source=nortiqtools&utm_medium=website&utm_campaign=cod-seller-profit-kit-arabic-english&client_reference_id=cod-seller-profit-kit-arabic-english">Buy now $19.99</a></p>
++  <p><a class="buy" data-gc="buy-cod-calculator-ar" data-umami-event="buy-click" href="https://buy.stripe.com/3cI28j9dX9uWaDf81l1Nv2u?utm_source=nortiqtools&utm_medium=website&utm_campaign=cod-seller-profit-kit-arabic-english&client_reference_id=cod-seller-profit-kit-arabic-english">اشتري الشيت بـ $19.99</a></p>
+   <p class="of">بعد الدفع بتوصل على صفحة تحميل على طول وتنزّل الملفات التلاتة. منتج رقمي، مفيش شحن. <a href="/cod-seller-profit-kit-arabic-english/">شوف الشيت كامل وصورة منه</a>. تقديرات بس، مش نصيحة محاسبية أو ضريبية.</p>
+ </aside>
++<h2>إزاي بيتحسب صافي الربح</h2>
++<p class="formula">صافي ربح الطلب المشحون = (سعر البيع × نسبة التسليم) - تكلفة المنتج - الشحن - تكلفة الإرجاع للطلبات المرفوضة</p>
+ <h2>إزاي الرقم بيطلع (كل الأرقام اللي تحت بتتغير مع أرقامك)</h2>
+ <table><tbody id="ftab">
+ <tr><td><code>H = P - C - K - S - P*fee</code></td><td class="eq" id="fh" dir="ltr">—</td></tr>
+diff --git a/cod-calculator/index.html b/cod-calculator/index.html
+index dc211f4..9e0c1fa 100644
+--- a/cod-calculator/index.html
++++ b/cod-calculator/index.html
+@@ -1,12 +1,14 @@
+ <!doctype html><html lang="en"><head><meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+-<title>Cash on Delivery Profit Calculator: Real Profit per Order and Your Break-Even Refusal Rate</title>
+-<meta name="description" content="Put your own numbers in. See the real profit after shipping and refused parcels. The result updates as you type.">
++<title>COD Profit Calculator: Real Profit After Shipping &amp; Refusals</title>
++<meta name="description" content="Enter your price, shipping and refusal rate to see the real profit on one cash-on-delivery order, and the refusal rate where you break even.">
+ <link rel="canonical" href="https://nortiqtools.github.io/cod-calculator/">
+-<meta property="og:type" content="website"><meta property="og:title" content="Cash on Delivery Profit Calculator">
+-<meta property="og:description" content="Put your own numbers in. See the real profit after shipping and refused parcels. The result updates as you type."><meta property="og:url" content="https://nortiqtools.github.io/cod-calculator/">
++<meta property="og:type" content="website"><meta property="og:title" content="COD Profit Calculator">
++<meta property="og:description" content="Enter your price, shipping and refusal rate to see the real profit on one cash-on-delivery order, and the refusal rate where you break even."><meta property="og:url" content="https://nortiqtools.github.io/cod-calculator/">
+ <script data-goatcounter="https://nortiq-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cash on Delivery Profit Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "url": "https://nortiqtools.github.io/cod-calculator/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Put your own numbers in. See the real profit after shipping and refused parcels. The result updates as you type.", "inLanguage": "en", "isAccessibleForFree": true}</script>
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"COD Profit Calculator (Cash on Delivery)","alternateName":"COD Profit Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","url":"https://nortiqtools.github.io/cod-calculator/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Enter your price, shipping and refusal rate to see the real profit on one cash-on-delivery order, and the refusal rate where you break even.","inLanguage":"en","isAccessibleForFree":true}</script>
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is COD profit calculated?","acceptedAnswer":{"@type":"Answer","text":"Take the selling price and subtract the product cost, the packaging, the shipping you pay when the order is delivered and the COD collection fee, and what is left is the profit on one delivered order. With the example numbers on this page, 250 minus 90, 8, 60 and a 1% fee of 2.50 leaves 89.50."}},{"@type":"Question","name":"What refusal rate do I break even at?","acceptedAnswer":{"@type":"Answer","text":"The break-even refusal rate is the profit per delivered order divided by that profit plus the loss on a refused order. In the example, 89.50 divided by 89.50 plus 57 comes to 61.1%, so any refusal rate above that loses money."}},{"@type":"Question","name":"Does this include return shipping on refused parcels?","acceptedAnswer":{"@type":"Answer","text":"Yes. The shipping you pay when a customer refuses, the packaging that is used up and the share of the product cost you cannot recover all count as the loss on a refused order. In the example that is 40 of return shipping, 8 of packaging and 10% of 90, so 57 for each refused parcel."}}]}</script>
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"COD Online Seller Profit Kit","url":"https://nortiqtools.github.io/cod-calculator/","offers":{"@type":"Offer","price":"19.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://nortiqtools.github.io/cod-calculator/"}}</script>
+ <style>
+ *{box-sizing:border-box}
+ body{margin:0;font:16px/1.6 system-ui,Segoe UI,Arial,sans-serif;color:#141a22;background:#fff}
+@@ -46,8 +48,8 @@ footer{margin:30px 0 40px;font-size:.86rem;color:#5b6b80}
+ .offer .of{font-size:.84rem;color:#4b5765;margin:12px 0 0}
+ .offer .buy{display:inline-block;background:#22c55e;color:#04210f;padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none}
+ @media(max-width:520px){.offer{padding:14px}}
+-</style><script defer src='https://cloud.umami.is/script.js' data-website-id='4ce76d71-1bef-4513-b649-7fc60ad1e339'></script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/favicon-192.png"><meta property="og:image" content="https://nortiqtools.github.io/og.png"><meta name="twitter:card" content="summary_large_image"></head><body>
+-<header><div class="w"><h1>Cash on Delivery Profit Calculator</h1><p class="sub">Put your own numbers in. See the real profit after shipping and refused parcels. The result updates as you type.</p></div></header>
++.formula{font-size:.95rem;background:#f2f5f9;border-radius:8px;padding:10px 12px;margin:8px 0 0;overflow-x:auto;font-family:ui-monospace,Menlo,Consolas,monospace}</style><script defer src='https://cloud.umami.is/script.js' data-website-id='4ce76d71-1bef-4513-b649-7fc60ad1e339'></script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/favicon-192.png"><meta property="og:image" content="https://nortiqtools.github.io/og.png"><meta name="twitter:card" content="summary_large_image"></head><body>
++<header><div class="w"><h1>COD Profit Calculator (Cash on Delivery)</h1><p class="sub">This free COD profit calculator shows what one cash-on-delivery order actually earns after product cost, shipping and refused parcels. Put in your own numbers and it returns the profit per delivered order, the profit per order shipped, and the refusal rate at which you break even.</p></div></header>
+ <main class="w">
+ <div class="grid"><label class="f"><span>Selling price</span><input id="price" type="number" inputmode="decimal" step="any" min="0" value="250"></label>
+ <label class="f"><span>Product cost</span><input id="cost" type="number" inputmode="decimal" step="any" min="0" value="90"></label>
+@@ -82,6 +84,8 @@ footer{margin:30px 0 40px;font-size:.86rem;color:#5b6b80}
+   <p><a class="buy" data-gc="buy-cod-calculator" data-umami-event="buy-click" href="https://buy.stripe.com/3cI28j9dX9uWaDf81l1Nv2u?utm_source=nortiqtools&utm_medium=website&utm_campaign=cod-seller-profit-kit-arabic-english&client_reference_id=cod-seller-profit-kit-arabic-english">Buy now $19.99</a></p>
+   <p class="of">You land on a download page right after checkout and save the three .xlsx files. Digital product, nothing is shipped. <a href="/cod-seller-profit-kit-arabic-english/">See the sheet and a picture of it</a>. Estimates only, not accounting or tax advice.</p>
+ </aside>
++<h2>What counts as profit on a COD order</h2>
++<p class="formula">profit per shipped order = (price x delivered rate) - product cost - shipping - return cost on refused parcels</p>
+ <h2>How the numbers are worked out (these update with your numbers)</h2>
+ <table><tbody id="ftab">
+ <tr><td><code>H = P - C - K - S - P*fee</code></td><td id="fh">—</td></tr>
