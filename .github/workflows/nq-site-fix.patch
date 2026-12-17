@@ -1,0 +1,176 @@
+diff --git a/cod-calculator-ar/index.html b/cod-calculator-ar/index.html
+index c827e81..c2b617a 100644
+--- a/cod-calculator-ar/index.html
++++ b/cod-calculator-ar/index.html
+@@ -102,7 +102,7 @@ td.eq{text-align:left;font-variant-numeric:tabular-nums}
+ </tbody></table>
+ <p class="note">الحاسبة دي أداة تخطيط، مش نصيحة محاسبية أو ضريبية. الشحن ورسوم التحصيل بتختلف من شركة لشركة، فاستخدم أرقام شركتك.</p>
+ </main>
+-<footer><div class="w"><p>عايز الشيت الكامل بالطلبات والشهور وعائد الإعلانات؟ <a href="/cod-seller-profit-kit-arabic-english/">ملف أرباح البيع بالدفع عند الاستلام</a></p></div></footer>
++<footer><div class="w"><p>عايز الشيت الكامل بالطلبات والشهور وعائد الإعلانات؟ <a href="/cod-seller-profit-kit-arabic-english/">ملف أرباح البيع بالدفع عند الاستلام</a></p><p>اقرا كمان: <a href="/rto-rate-in-ecommerce/">نسبة الرفض الطبيعية في التجارة الإلكترونية وتكلفة الطلب المرفوض</a>.</p></div></footer>
+ <script>
+ var $=function(id){return document.getElementById(id)};
+ function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v;}
+diff --git a/cod-calculator/index.html b/cod-calculator/index.html
+index 6356c6a..14214d7 100644
+--- a/cod-calculator/index.html
++++ b/cod-calculator/index.html
+@@ -98,7 +98,7 @@ footer{margin:30px 0 40px;font-size:.86rem;color:#5b6b80}
+ </tbody></table>
+ <p class="note">This is a planning tool, not accounting or tax advice. Shipping and collection fees differ by courier, so use your own courier's numbers.</p>
+ </main>
+-<footer><div class="w"><p>Free tool. Estimates only.</p></div></footer>
++<footer><div class="w"><p>Free tool. Estimates only.</p><p>Related: <a href="/rto-rate-in-ecommerce/">what a normal RTO rate looks like and what one returned parcel costs you</a>.</p></div></footer>
+ <script>
+ var $=function(id){return document.getElementById(id)};
+ function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v;}
+diff --git a/rto-rate-in-ecommerce/index.html b/rto-rate-in-ecommerce/index.html
+new file mode 100644
+index 0000000..dc7e8bd
+--- /dev/null
++++ b/rto-rate-in-ecommerce/index.html
+@@ -0,0 +1,132 @@
++<!doctype html><html lang="en"><head><meta charset="utf-8">
++<meta name="viewport" content="width=device-width,initial-scale=1">
++<title>RTO Rate in E-commerce: What Is Normal and What It Costs</title>
++<meta name="description" content="What RTO means, what a normal RTO rate looks like for cash-on-delivery and prepaid orders in India and Pakistan, and how to work out what one returned parcel costs you.">
++<link rel="canonical" href="https://nortiqtools.github.io/rto-rate-in-ecommerce/">
++<meta property="og:type" content="article"><meta property="og:title" content="RTO Rate in E-commerce">
++<meta property="og:description" content="What RTO means, what a normal RTO rate looks like for cash-on-delivery and prepaid orders in India and Pakistan, and how to work out what one returned parcel costs you."><meta property="og:url" content="https://nortiqtools.github.io/rto-rate-in-ecommerce/">
++<script data-goatcounter="https://nortiq-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"RTO Rate in E-commerce: What Is Normal, and What One RTO Costs You","description":"What RTO means, what a normal RTO rate looks like for cash-on-delivery and prepaid orders in India and Pakistan, and how to work out what one returned parcel costs you.","url":"https://nortiqtools.github.io/rto-rate-in-ecommerce/","inLanguage":"en","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"NortiQ Tools"},"publisher":{"@type":"Organization","name":"NortiQ Tools"}}</script>
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a normal RTO rate in e-commerce?","acceptedAnswer":{"@type":"Answer","text":"There is no official number, and published datasets measure different things. On cash-on-delivery orders, Indian datasets put RTO between roughly 20% and 35% in a normal month, with around 26% as a common reference point, and the festive quarter pushing it higher. Prepaid orders run under about 5%. For Pakistan, DHL puts the national average at 18% to 20%, roughly one parcel in five."}},{"@type":"Question","name":"What are RTO charges in e-commerce?","acceptedAnswer":{"@type":"Answer","text":"RTO charges are what the courier bills for the parcel coming back: the return leg of the freight, and the forward leg is normally not refunded either. Add to that the packaging you cannot reuse and the share of the product cost you cannot resell. ClickPost's cost model puts one RTO at about 350 rupees on a 1,200 rupee order, inside a 285 to 490 rupee range."}},{"@type":"Question","name":"What is the difference between RTO and RVP?","acceptedAnswer":{"@type":"Answer","text":"RTO is return to origin: the parcel is never delivered and travels back to the seller, so no money was ever collected. RVP is reverse pickup: a parcel that was delivered is collected from the buyer and brought back, so it was a sale that turned into a return. RTO costs you the order, RVP costs you a refund plus two legs of freight."}},{"@type":"Question","name":"How do I work out what one RTO costs me?","acceptedAnswer":{"@type":"Answer","text":"Add the return shipping you pay, the packaging that is used up, and the part of the product cost you cannot recover because the item comes back damaged or unsellable. That total is your loss per RTO. Divide your profit per delivered order by that profit plus the loss per RTO and you have the RTO rate at which the orders that do land stop paying for the ones that do not."}}]}</script>
++<style>
++*{box-sizing:border-box}
++body{margin:0;font:16px/1.65 system-ui,Segoe UI,Arial,sans-serif;color:#141a22;background:#fff}
++.w{max-width:760px;margin:0 auto;padding:0 18px}
++header{padding:28px 0 6px}
++h1{font-size:1.6rem;line-height:1.28;margin:0 0 10px}
++.sub{color:#4b5765;margin:0 0 18px;font-size:1rem}
++h2{font-size:1.12rem;margin:30px 0 8px}
++h3{font-size:1rem;margin:20px 0 6px}
++p{margin:0 0 12px}
++ul,ol{margin:0 0 14px;padding-inline-start:22px}
++li{margin:6px 0}
++.short{background:#f4f8ff;border:1px solid #cfe0f5;border-radius:14px;padding:14px 18px;margin:18px 0 8px}
++.short ul{margin:0;padding-inline-start:20px}
++.short li{margin:8px 0}
++.formula{font-size:.95rem;background:#f2f5f9;border-radius:8px;padding:10px 12px;margin:10px 0;overflow-x:auto;font-family:ui-monospace,Menlo,Consolas,monospace}
++table{width:100%;border-collapse:collapse;font-size:.92rem;margin:6px 0 14px}
++td,th{border-bottom:1px solid #e4eaf1;padding:8px;text-align:start;vertical-align:top}
++th{background:#f7fafd;font-weight:600}
++code{background:#f2f5f9;padding:1px 5px;border-radius:5px;font-size:.86em}
++.cta{display:block;border:1px solid #cfe0f5;background:#f4f8ff;border-radius:14px;padding:16px 18px;margin:18px 0;text-decoration:none;color:#141a22}
++.cta b{display:block;font-size:1.05rem;margin-bottom:4px;color:#1f4fa3}
++.cta span{font-size:.94rem;color:#33404f}
++.src{font-size:.86rem;color:#4b5765}
++.src li{margin:4px 0}
++.note{font-size:.85rem;color:#5b6b80;margin:14px 0 0}
++footer{margin:34px 0 44px;font-size:.86rem;color:#5b6b80}
++a{color:#1f4fa3}
++</style><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/favicon-192.png"><meta name="twitter:card" content="summary_large_image"></head><body>
++
++<header><div class="w">
++<h1>RTO Rate in E-commerce: What Is Normal, and What One RTO Costs You</h1>
++<p class="sub">What return to origin means, what a normal rate looks like for cash-on-delivery and prepaid orders in India and Pakistan, and the arithmetic for what one returned parcel takes out of your month.</p>
++</div></header>
++<main class="w">
++
++<div class="short">
++<ul>
++<li><b>RTO is return to origin.</b> The parcel is never delivered, the buyer never pays, and the courier sends it back to you.</li>
++<li><b>A normal COD RTO rate is roughly 20 to 35 percent in India</b> and about 18 to 20 percent in Pakistan. Prepaid orders run under about 5 percent. There is no official number, so the band and the sources matter more than any single figure.</li>
++<li><b>One RTO costs you the return freight, the packaging and the share of the product you cannot resell.</b> Compare that against your profit on a delivered order, and you can see exactly what a higher rate does to a month.</li>
++</ul>
++</div>
++
++<h2>What RTO means, and how it differs from RVP</h2>
++<p>RTO stands for return to origin. You ship a parcel, the courier cannot deliver it, and it travels back to your warehouse instead of reaching the buyer. Nobody paid. The usual reasons are a refusal at the door, a buyer who cannot be reached on the phone, a wrong or incomplete address, or three failed attempts.</p>
++<p>RVP means reverse pickup, and it is a different event. The parcel was delivered and paid for, and later the courier collects it from the buyer and brings it back to you. In seller dashboards the two are usually listed separately, and they should be: an RTO is an order that never produced revenue, while an RVP is a sale that turned into a refund plus two legs of freight.</p>
++<p>Keep them apart in your own reporting too. A single "returns" percentage that mixes both hides which one is taking your margin, and they respond to completely different fixes.</p>
++
++<h2>What a normal RTO rate looks like</h2>
++<p>Neither India nor Pakistan publishes an official RTO rate, and the available benchmarks do not all measure the same thing, so a single number quoted without its dataset is worth very little. What the datasets do agree on is the size of the gap between cash on delivery and prepaid.</p>
++<table>
++<tbody>
++<tr><th>Dataset</th><th>What it reports</th></tr>
++<tr><td>ClickPost, D2C network, FY2026</td><td>COD orders ended as RTO 37.51% of the time, prepaid 5.28%</td></tr>
++<tr><td>Meesho FY25 prospectus, as reported by ClickPost</td><td>22.3% of COD orders and 2.7% of prepaid orders undelivered</td></tr>
++<tr><td>Shipway ShipNotes FY25, reported by HootMonk</td><td>About 26% on COD against under 2% on prepaid; most COD-led brands inside a 20 to 35% band; the festive quarter as high as about 58% (Unicommerce, 2026)</td></tr>
++<tr><td>ClickPost, 35.8 million orders, Oct to Nov 2025</td><td>6.6% RTO in metros against 12.0% in tier-3 cities, all payment modes</td></tr>
++<tr><td>DHL Pakistan, July 2026</td><td>Roughly one COD parcel in five comes back, an 18 to 20% national average</td></tr>
++</tbody>
++</table>
++<p>Read that as a shape rather than a score. If most of your orders are cash on delivery, the band to compare yourself against is 20 to 35%, and a normal-month rate above about 26% is a gap you can work on rather than bad luck. If you are mostly prepaid, anything above a few percent is worth a look. And if you sell in a festive quarter, compare like with like: the same seller can be inside the band in July and far outside it in October.</p>
++<p>The reason the spread is so wide is that a blended rate is mostly a statement about your payment mix, your city tiers and your category. Two sellers with identical operations can post very different numbers because one takes 70% of orders on COD and the other takes 30%.</p>
++
++<h2>What one RTO costs you</h2>
++<p>Four things, and only four:</p>
++<ol>
++<li><b>The return leg of the freight.</b> The courier bills the parcel coming back, and in most contracts the forward leg is not refunded either, so you pay twice for a delivery that did not happen. Check your own rate card, because this is the line that varies most between couriers.</li>
++<li><b>The packaging you cannot reuse.</b> A returned parcel arrives with tape, labels and often a damaged box.</li>
++<li><b>The share of the product cost you cannot recover.</b> The item usually comes back, so its full cost is not lost, only the part you cannot resell: damaged, opened, missing accessories, or out of season.</li>
++<li><b>Nothing else.</b> If you find yourself adding ad spend to the RTO loss, you are counting it twice: the ad was paid to get the order, and it is already inside your cost per order.</li>
++</ol>
++<p>For scale, ClickPost's cost model puts one RTO at about 350 rupees on a 1,200 rupee order, inside a 285 to 490 rupee range, and HootMonk's reading of the Shipway data puts the logistics part alone at 180 to 240 rupees per returned order. Those are other people's baskets, which is why the next part is a sum you run on yours.</p>
++
++<h3>The arithmetic</h3>
++<p class="formula">profit per delivered order = price - product cost - packaging - forward shipping - COD collection fee</p>
++<p class="formula">loss per RTO = return shipping + packaging + (product cost x share you cannot resell)</p>
++<p class="formula">break-even RTO rate = profit per delivered order / (profit per delivered order + loss per RTO)</p>
++
++<h3>Worked example in rupees</h3>
++<p>One product at 799 rupees, sold cash on delivery in India. Product cost 380, packaging 25, COD collection fee 2% of the price, forward shipping 65, return shipping 65, and 15% of the product cost lost when a parcel comes back damaged.</p>
++<table>
++<tbody>
++<tr><td>Profit on a delivered order</td><td>799 - 380 - 25 - 65 - 15.98 = <b>313.02</b></td></tr>
++<tr><td>Loss on one RTO</td><td>65 + 25 + 57 = <b>147.00</b></td></tr>
++<tr><td>Break-even RTO rate</td><td>313.02 / (313.02 + 147.00) = <b>68.0%</b></td></tr>
++<tr><td>Per order shipped at 18% RTO</td><td>0.82 x 313.02 - 0.18 x 147.00 = <b>230.22</b></td></tr>
++<tr><td>Per order shipped at 26% RTO</td><td>0.74 x 313.02 - 0.26 x 147.00 = <b>193.41</b></td></tr>
++<tr><td>Per order shipped at 37.5% RTO</td><td>0.625 x 313.02 - 0.375 x 147.00 = <b>140.51</b></td></tr>
++<tr><td>Per order shipped at 58% RTO</td><td>0.42 x 313.02 - 0.58 x 147.00 = <b>46.21</b></td></tr>
++</tbody>
++</table>
++<p>The break-even line is the rate at which the delivered orders stop paying for the refused ones. At 68% it looks comfortably far away, and that is the trap: the number that decides your month is the average per order shipped, and on this product it falls by 184 rupees between a good quarter and a festive one. Same product, same price, one variable.</p>
++<p>The same sum in Pakistani rupees, one product at 3,500: cost 1,600, packaging 120, COD fee 2%, shipping 350 each way, 15% unrecoverable. Profit per delivered order 1,360, loss per RTO 710, break-even 65.7%, and 821.80 per order shipped at a 26% rate.</p>
++
++<a class="cta" href="/cod-calculator/">
++<b>Put your own numbers in</b>
++<span>The COD profit calculator takes the same inputs and gives you profit per delivered order, loss per refused parcel, the break-even rate and your break-even ROAS, in whatever currency you type. It runs in the browser and saves nothing.</span>
++</a>
++
++<h2>What actually moves the rate</h2>
++<p>Five things, roughly in the order they pay back, and none of them needs new software:</p>
++<ul>
++<li><b>Prepaid incentive.</b> A small discount or free delivery on prepaid converts the highest-risk orders. DHL's guidance for Pakistani sellers suggests 5 to 10%.</li>
++<li><b>Confirmation before dispatch.</b> A call or a message on COD orders above a threshold catches the buyers who were never going to accept the parcel, while the parcel is still on your shelf.</li>
++<li><b>Address and phone checks.</b> Repeat refusers and incomplete addresses are the cheapest cancellations you will ever catch.</li>
++<li><b>Product pages that answer the doubt.</b> Size charts, real photographs and a delivery date. Many refusals at the door are a buyer discovering the item is not what they pictured.</li>
++<li><b>Attempts and transit speed.</b> The longer a COD parcel sits in a hub, the more likely it is refused. Faster transit and one more attempt both raise the delivered share.</li>
++</ul>
++<p>Measure the rate before you change any of them, in a normal month and in a festive one, or you will not know which one worked.</p>
++
++<h2>Sources</h2>
++<ul class="src">
++<li>ClickPost, <a href="https://www.clickpost.ai/blog/ecommerce-rto-statistics-india">Ecommerce RTO Statistics India 2026</a>, updated 9 November 2026.</li>
++<li>HootMonk, <a href="https://www.hootmonk.com/blog/india-rto-benchmarks-2025/">India D2C RTO benchmarks 2025</a>, 18 June 2026, reporting Shipway ShipNotes FY25 and Unicommerce 2026.</li>
++<li>DHL Pakistan, <a href="https://www.dhl.com/discover/en-pk/e-commerce-advice/e-commerce-best-practice/subscription-marketing/how-pakistani-e-commerce-sellers-can-reduce-cod-returns">How Pakistani E-Commerce Sellers Can Reduce COD Returns</a>, 30 July 2026.</li>
++</ul>
++<p class="note">Figures from other sellers' datasets are there to show the shape of the problem, not to predict your business. Run your own numbers. Estimates only, not accounting or tax advice.</p>
++</main>
++<footer><div class="w"><p>NortiQ Tools. Support: nortiqgroup@gmail.com. <a href="/cod-calculator/">COD profit calculator</a> &middot; <a href="/products/">All NortiQ products</a></p></div></footer>
++
++</body></html>
+diff --git a/sitemap.xml b/sitemap.xml
+index 5378e97..cd87b78 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -317,6 +317,7 @@
+   <url><loc>https://nortiqtools.github.io/rental-property-tracker/</loc></url>
+   <url><loc>https://nortiqtools.github.io/resume-cover-letter-kit/</loc></url>
+   <url><loc>https://nortiqtools.github.io/retirement-calculator/</loc></url>
++  <url><loc>https://nortiqtools.github.io/rto-rate-in-ecommerce/</loc></url>
+   <url><loc>https://nortiqtools.github.io/rucking/</loc></url>
+   <url><loc>https://nortiqtools.github.io/running-log/</loc></url>
+   <url><loc>https://nortiqtools.github.io/savings-challenge/</loc></url>
