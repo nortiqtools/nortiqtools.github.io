@@ -41,6 +41,18 @@ td.eq{text-align:left;font-variant-numeric:tabular-nums}
   th,td{border:0;padding:2px 0}
   td.eq{text-align:left;white-space:nowrap;overflow-x:auto;font-size:.95rem}
 }
+
+.offer{border:1px solid #cfe0f5;background:#f4f8ff;border-radius:14px;padding:16px 18px;margin:22px 0 4px}
+.offer .ok{font-weight:700;margin:0 0 4px;font-size:1rem}
+.offer h2{margin:0 0 6px;font-size:1.12rem}
+.offer .od{margin:0;font-size:.93rem;color:#33404f}
+.offer ul{margin:10px 0 12px;padding-inline-start:20px;font-size:.92rem}
+.offer li{margin:5px 0}
+.offer .pr{font-size:1.35rem;font-weight:700}
+.offer .op{margin:0 0 10px;font-size:.95rem;color:#33404f}
+.offer .of{font-size:.84rem;color:#4b5765;margin:12px 0 0}
+.offer .buy{display:inline-block;background:#22c55e;color:#04210f;padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none}
+@media(max-width:520px){.offer{padding:14px}}
 </style><script defer src='https://cloud.umami.is/script.js' data-website-id='4ce76d71-1bef-4513-b649-7fc60ad1e339'></script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/favicon-192.png"><meta property="og:image" content="https://nortiqtools.github.io/og.png"><meta name="twitter:card" content="summary_large_image"></head><body>
 <header><div class="w"><h1>حاسبة أرباح الدفع عند الاستلام</h1><p class="sub">اكتب أرقامك، وشوف ربحك الحقيقي بعد الشحن والرفض — النتيجة بتتحدث وانت بتكتب.</p></div></header>
 <main class="w">
@@ -62,6 +74,21 @@ td.eq{text-align:left;font-variant-numeric:tabular-nums}
   <span>ربح الطلب بعد الإعلان: <b id="vk">—</b></span>
   <span>ROAS التعادل: <b id="vm">—</b></span>
 </div>
+
+<aside class="offer" aria-label="نسخة الشيت الكاملة">
+  <p class="ok">الطلب الواحد رقم واحد. نفس الحساب لكل منتج ولكل شهر موجود في شيت.</p>
+  <h2>شيت أرباح البيع بالدفع عند الاستلام (عربي وإنجليزي)</h2>
+  <p class="od">نسخة الشيت من الحاسبة دي: ٣ ملفات إكسل بتفتح كمان على Google Sheets، العربي من اليمين لليسار وجنب كل عنوان عربي عنوان إنجليزي.</p>
+  <ul>
+    <li><b>شيت المنتجات</b> — نفس الحساب اللي فوق، منتج منتج: ربح الطلب المسلّم، خسارة الطلب المرفوض، نسبة الرفض اللي عندها بتتعادل، أقصى تكلفة إعلان للطلب، وROAS التعادل.</li>
+    <li><b>شيت الطلبات</b> — سطر لكل طلب: اتسلّم، اترفض، في الطريق، أو اتلغى، ونتيجة كل طلب محسوبة لوحدها.</li>
+    <li><b>الشيت الشهري</b> — عدد الطلبات، اللي اتسلّم، اللي اترفض، نسبة الرفض الفعلية، الكاش اللي اتحصّل، الربح قبل الإعلانات، وبعد ما تحط مصروف الإعلانات: صافي الربح وROAS الفعلي.</li>
+    <li>نسخة مصر بالجنيه، ونسخة الخليج بالدرهم، ونسخة فاضية تكتب فيها أرقامك. الأسماء والأرقام في النسخ دي أمثلة بس.</li>
+  </ul>
+  <p class="op"><span class="pr">$19.99</span> دفعة واحدة، من غير اشتراك شهري</p>
+  <p><a class="buy" data-gc="buy-cod-calculator-ar" data-umami-event="buy-click" href="https://buy.stripe.com/3cI28j9dX9uWaDf81l1Nv2u?utm_source=nortiqtools&utm_medium=website&utm_campaign=cod-seller-profit-kit-arabic-english&client_reference_id=cod-seller-profit-kit-arabic-english">Buy now $19.99</a></p>
+  <p class="of">بعد الدفع بتوصل على صفحة تحميل على طول وتنزّل الملفات التلاتة. منتج رقمي، مفيش شحن. <a href="/cod-seller-profit-kit-arabic-english/">شوف الشيت كامل وصورة منه</a>. تقديرات بس، مش نصيحة محاسبية أو ضريبية.</p>
+</aside>
 <h2>إزاي الرقم بيطلع (كل الأرقام اللي تحت بتتغير مع أرقامك)</h2>
 <table><tbody id="ftab">
 <tr><td><code>H = P - C - K - S - P*fee</code></td><td class="eq" id="fh" dir="ltr">—</td></tr>
@@ -106,4 +133,4 @@ function calc(){
 });
 calc();
 </script>
-</body></html>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"],a.buy');if(a&&window.goatcounter&&goatcounter.count){var n=a.getAttribute("data-gc")||("buy-click:"+location.pathname);goatcounter.count({path:n,title:n,event:true})}});</script></body></html>

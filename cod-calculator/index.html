@@ -34,6 +34,18 @@ code{background:#f2f5f9;padding:1px 5px;border-radius:5px;font-size:.86em}
 footer{margin:30px 0 40px;font-size:.86rem;color:#5b6b80}
 .note{font-size:.84rem;color:#5b6b80;margin:10px 0 0}
 @media(max-width:520px){.grid,.out{grid-template-columns:1fr}}
+
+.offer{border:1px solid #cfe0f5;background:#f4f8ff;border-radius:14px;padding:16px 18px;margin:22px 0 4px}
+.offer .ok{font-weight:700;margin:0 0 4px;font-size:1rem}
+.offer h2{margin:0 0 6px;font-size:1.12rem}
+.offer .od{margin:0;font-size:.93rem;color:#33404f}
+.offer ul{margin:10px 0 12px;padding-inline-start:20px;font-size:.92rem}
+.offer li{margin:5px 0}
+.offer .pr{font-size:1.35rem;font-weight:700}
+.offer .op{margin:0 0 10px;font-size:.95rem;color:#33404f}
+.offer .of{font-size:.84rem;color:#4b5765;margin:12px 0 0}
+.offer .buy{display:inline-block;background:#22c55e;color:#04210f;padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none}
+@media(max-width:520px){.offer{padding:14px}}
 </style><script defer src='https://cloud.umami.is/script.js' data-website-id='4ce76d71-1bef-4513-b649-7fc60ad1e339'></script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/favicon-192.png"><meta property="og:image" content="https://nortiqtools.github.io/og.png"><meta name="twitter:card" content="summary_large_image"></head><body>
 <header><div class="w"><h1>Cash on Delivery Profit Calculator</h1><p class="sub">Put your own numbers in. See the real profit after shipping and refused parcels. The result updates as you type.</p></div></header>
 <main class="w">
@@ -55,6 +67,21 @@ footer{margin:30px 0 40px;font-size:.86rem;color:#5b6b80}
   <span>Profit per order placed after ads: <b id="vk">—</b></span>
   <span>Break-even ROAS: <b id="vm">—</b></span>
 </div>
+
+<aside class="offer" aria-label="The full spreadsheet">
+  <p class="ok">One order is one number. The same sums for every product and every month are in a sheet.</p>
+  <h2>COD Online Seller Profit Kit (Arabic and English)</h2>
+  <p class="od">The spreadsheet version of this calculator: three Excel files that also open in Google Sheets, Arabic right to left with English labels beside every Arabic one.</p>
+  <ul>
+    <li><b>Products sheet</b> - the same maths as above, product by product: profit per delivered order, loss per refused order, the refusal rate where you break even, the most you can pay for ads per order and break-even ROAS.</li>
+    <li><b>Orders sheet</b> - one row per order marked Delivered, Refused, In transit or Cancelled, with each order's result worked out for you.</li>
+    <li><b>Monthly sheet</b> - orders, delivered, refused, actual refusal rate, cash collected, profit before ads, then net profit and actual ROAS once you enter ad spend.</li>
+    <li>Egypt example in EGP, Gulf example in AED and a blank kit you fill in yourself. Names and numbers in the examples are made up.</li>
+  </ul>
+  <p class="op"><span class="pr">$19.99</span> one-time payment, no subscription</p>
+  <p><a class="buy" data-gc="buy-cod-calculator" data-umami-event="buy-click" href="https://buy.stripe.com/3cI28j9dX9uWaDf81l1Nv2u?utm_source=nortiqtools&utm_medium=website&utm_campaign=cod-seller-profit-kit-arabic-english&client_reference_id=cod-seller-profit-kit-arabic-english">Buy now $19.99</a></p>
+  <p class="of">You land on a download page right after checkout and save the three .xlsx files. Digital product, nothing is shipped. <a href="/cod-seller-profit-kit-arabic-english/">See the sheet and a picture of it</a>. Estimates only, not accounting or tax advice.</p>
+</aside>
 <h2>How the numbers are worked out (these update with your numbers)</h2>
 <table><tbody id="ftab">
 <tr><td><code>H = P - C - K - S - P*fee</code></td><td id="fh">—</td></tr>
@@ -65,7 +92,7 @@ footer{margin:30px 0 40px;font-size:.86rem;color:#5b6b80}
 </tbody></table>
 <p class="note">This is a planning tool, not accounting or tax advice. Shipping and collection fees differ by courier, so use your own courier's numbers.</p>
 </main>
-<footer><div class="w"><p>a</p></div></footer>
+<footer><div class="w"><p>Free tool. Estimates only.</p></div></footer>
 <script>
 var $=function(id){return document.getElementById(id)};
 function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v;}
@@ -99,4 +126,4 @@ function calc(){
 });
 calc();
 </script>
-</body></html>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"],a.buy');if(a&&window.goatcounter&&goatcounter.count){var n=a.getAttribute("data-gc")||("buy-click:"+location.pathname);goatcounter.count({path:n,title:n,event:true})}});</script></body></html>
