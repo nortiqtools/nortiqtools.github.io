@@ -36,7 +36,22 @@ td,th{border-bottom:1px solid #e4eaf1;padding:7px 8px;text-align:start}
 code{background:#f2f5f9;padding:1px 5px;border-radius:5px;font-size:.86em}
 footer{margin:30px 0 40px;font-size:.86rem;color:#5b6b80}
 .note{font-size:.84rem;color:#5b6b80;margin:10px 0 0}
-@media(max-width:520px){.grid,.out{grid-template-columns:1fr}}
+@media(max-width:520px){
+ header{padding:16px 0 0}
+ h1{font-size:1.22rem;margin:0 0 2px}
+ .grid{grid-template-columns:1fr 1fr;gap:6px 8px;margin:2px 0}
+ .grid>*{min-width:0}
+ .f{font-size:.76rem;gap:2px;min-width:0}
+ .f span{overflow-wrap:anywhere;line-height:1.25}
+ .f input{padding:6px 8px;font-size:.95rem}
+ .f.small input{padding:5px 8px}
+ .out{grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
+ .card{padding:8px 10px}
+ .card .k{font-size:.72rem}
+ .card .v{font-size:1.25rem}
+ .mini{gap:8px 12px;font-size:.82rem;margin:2px 0}
+ .sub{margin:12px 0 0;font-size:.92rem}
+}
 
 .offer{border:1px solid #cfe0f5;background:#f4f8ff;border-radius:14px;padding:16px 18px;margin:22px 0 4px}
 .offer .ok{font-weight:700;margin:0 0 4px;font-size:1rem}
@@ -50,7 +65,7 @@ footer{margin:30px 0 40px;font-size:.86rem;color:#5b6b80}
 .offer .buy{display:inline-block;background:#22c55e;color:#04210f;padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none}
 @media(max-width:520px){.offer{padding:14px}}
 .formula{font-size:.95rem;background:#f2f5f9;border-radius:8px;padding:10px 12px;margin:8px 0 0;overflow-x:auto;font-family:ui-monospace,Menlo,Consolas,monospace}</style><script defer src='https://cloud.umami.is/script.js' data-website-id='4ce76d71-1bef-4513-b649-7fc60ad1e339'></script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/favicon-192.png"><meta property="og:image" content="https://nortiqtools.github.io/og.png"><meta name="twitter:card" content="summary_large_image"></head><body>
-<header><div class="w"><h1>COD Profit Calculator (Cash on Delivery)</h1><p class="sub">This free COD profit calculator shows what one cash-on-delivery order actually earns after product cost, shipping and refused parcels. Put in your own numbers and it returns the profit per delivered order, the profit per order shipped, and the refusal rate at which you break even.</p></div></header>
+<header><div class="w"><h1>COD Profit Calculator (Cash on Delivery)</h1></div></header>
 <main class="w">
 <!-- These default values are quoted in the FAQPage structured data in the head. Change them together. -->
 <div class="grid"><label class="f"><span>Selling price</span><input id="price" type="number" inputmode="decimal" step="any" min="0" value="250"></label>
@@ -86,6 +101,7 @@ footer{margin:30px 0 40px;font-size:.86rem;color:#5b6b80}
   <p><a class="buy" data-gc="buy-cod-calculator" data-umami-event="buy-click" href="https://buy.stripe.com/3cI28j9dX9uWaDf81l1Nv2u?utm_source=nortiqtools&utm_medium=website&utm_campaign=cod-seller-profit-kit-arabic-english&client_reference_id=cod-seller-profit-kit-arabic-english">Buy now $19.99</a></p>
   <p class="of">You land on a download page right after checkout and save the three .xlsx files. Digital product, nothing is shipped. <a href="/cod-seller-profit-kit-arabic-english/">See the sheet and a picture of it</a>. Estimates only, not accounting or tax advice.</p>
 </aside>
+<p class="sub">This free COD profit calculator shows what one cash-on-delivery order actually earns after product cost, shipping and refused parcels. Put in your own numbers and it returns the profit per delivered order, the profit per order shipped, and the refusal rate at which you break even.</p>
 <h2>What counts as profit on a COD order</h2>
 <p class="formula">profit per shipped order = (price x delivered rate) - product cost - shipping - return cost on refused parcels</p>
 <h2>How the numbers are worked out (these update with your numbers)</h2>
