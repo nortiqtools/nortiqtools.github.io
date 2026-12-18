@@ -41,8 +41,14 @@ footer{padding:22px 0;font-size:13px;color:#5b6b80}
  .print-head{display:block!important;margin-bottom:8px}
 }
 .print-head{display:none}
+.tracks{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+select{width:100%;padding:10px 12px;border:1px solid #b9c9c5;border-radius:8px;font:16px/1.4 inherit;background:#fff}
+#copied{font-size:13px;color:#16a34a;margin-inline-start:8px}
 </style><script data-goatcounter="https://nortiq-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script defer src='https://cloud.umami.is/script.js' data-website-id='4ce76d71-1bef-4513-b649-7fc60ad1e339'></script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/favicon-192.png"><meta property="og:image" content="https://nortiqtools.github.io/og.png"><meta name="twitter:card" content="summary_large_image"></head><body>
+<script defer src='https://cloud.umami.is/script.js' data-website-id='4ce76d71-1bef-4513-b649-7fc60ad1e339'></script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/favicon-192.png"><meta property="og:image" content="https://nortiqtools.github.io/og.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"ar","name":"إزاي تعمل جدول مذاكرة ثانوية عامة","description":"ابني جدول مذاكرة يوم بيوم من النهاردة لحد آخر امتحان، بالمواد والساعات اللي تحددها.","totalTime":"PT5M","step":[{"@type":"HowToStep","position":1,"name":"اختار شعبتك","text":"اختار علمي علوم أو علمي رياضة أو أدبي، والمواد هتتكتب لوحدها، وتقدر تعدّلها."},{"@type":"HowToStep","position":2,"name":"حدد صعوبة كل مادة","text":"لكل مادة اختار سهل أو متوسط أو صعب، والمواد الصعبة بتاخد حصص أكبر في الجدول."},{"@type":"HowToStep","position":3,"name":"اكتب تاريخ امتحان كل مادة","text":"اكتب تاريخ الامتحان بصيغة يوم/شهر/سنة، والجدول بيبني الأيام لحد آخر امتحان."},{"@type":"HowToStep","position":4,"name":"اعمل الجدول","text":"اضغط اعمل الجدول، وهيطلع لك يوم بيوم بالمراجعة وأيام الراحة، وتقدر تطبعه أو تنسخ اللينك."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"كام ساعة مذاكرة في اليوم لثانوية عامة؟","acceptedAnswer":{"@type":"Answer","text":"مفيش رقم واحد ينفع للكل، والرقم الواقعي أهم من الطموح. ابدأ بالساعات اللي فعلاً عندك في اليوم، ٤ ساعات مثلاً، والجدول هيوزّعها على المواد. لو قدرت تزود بعد أسبوعين، زوّدها في الجدول بدل ما تعمل جدول جديد."}},{"@type":"Question","name":"إزاي أوزع المواد على الأيام لحد الامتحان؟","acceptedAnswer":{"@type":"Answer","text":"الجدول بيدي المادة اللي امتحانها أقرب وقت أكبر، ويحجز اليومين اللي قبل كل امتحان لمراجعة المادة دي بس، والجمعة راحة. لو مادة معينة صعبة عليك، علّم عليها صعب وهياخد عدد حصص أكبر."}},{"@type":"Question","name":"الجدول بيتحفظ لو قفلت الصفحة؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، المواد والساعات بتتحفظ في المتصفح بتاعك على نفس الجهاز. وكمان لما تعمل الجدول بيتحط في اللينك نفسه، فتقدر تنسخ اللينك وتفتحه في أي وقت أو على الموبايل."}},{"@type":"Question","name":"ينفع أعدل الجدول بعد ما عملته؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، ده الطبيعي. كل ما تخلص مادة أو تخلص امتحان، ارجع غيّر التاريخ أو امسح المادة وأعد الجدول، بدل ما تعمل جدول جديد من الأول."}},{"@type":"Question","name":"إيه أحسن وقت للمراجعة قبل الامتحان؟","acceptedAnswer":{"@type":"Answer","text":"آخر يومين قبل كل امتحان هما وقت المراجعة، مش وقت مادة جديدة. الجدول بيحجزهم تلقائياً للمادة دي، والأفضل إنك تراجع بحل امتحان قديم بالوقت مش بقراءة سريعة."}}]}</script>
+</head><body>
 <div class="hero"><div class="w">
 <div class="brand">NORTIQ</div>
 <h1>جدول مذاكرة ثانوية عامة | خطّط كل يوم لحد الامتحان</h1>
@@ -54,6 +60,9 @@ footer{padding:22px 0;font-size:13px;color:#5b6b80}
 <p data-nq-midbar="1" style="text-align:center;margin:26px 0"><a data-gc="buy-jadwal-mudakara-thanawiya" class="buy" href="https://buy.stripe.com/5kQbIT3TDePgfXzftN1Nv2R?utm_source=nortiqtools&utm_medium=website&utm_campaign=jadwal-mudakara-thanawiya&client_reference_id=jadwal-mudakara-thanawiya" data-umami-event="buy-click" style="display:inline-block;background:#22c55e;color:#04210f;padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none">اطلب النسخة المطبوعة — ٤ دولار</a></p>
 <h2>موادك ومواعيدها</h2>
 <div class="card">
+<label>شعبتك</label>
+<div class="tracks" id="tracks"><button class="s tr" data-t="sci">علمي علوم</button><button class="s tr" data-t="math">علمي رياضة</button><button class="s tr" data-t="lit">أدبي</button></div>
+<p class="note" id="tracknote">اختار شعبتك والمواد هتتكتب لوحدها. المواد دي على النظام المعتاد، عدّلها لو نظامك مختلف.</p>
 <div id="rows"></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
 <button class="s" id="add">+ ضيف مادة</button>
@@ -76,8 +85,33 @@ footer{padding:22px 0;font-size:13px;color:#5b6b80}
 <div class="no-print" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
 <button class="p" id="print">اطبع الجدول</button>
 <button class="s" id="again">عدّل وأعيد</button>
+<button class="s" id="copy">انسخ لينك الجدول</button>
+<span class="note" id="copied"></span>
 </div>
 <p class="note no-print">الجدول ده مبني على التوزيع، مش وعد إنك تنجح. عدّله على قد يومك.</p>
+</section>
+<section class="no-print" id="guide">
+<h2>إيه اللي بيفرق في جدول مذاكرة ثانوية عامة</h2>
+<p>أفضل جدول مذاكرة لثانوية عامة مش هو اللي فيه أكبر عدد ساعات، هو اللي بتقدر تمشي عليه لحد آخر امتحان. الطالب اللي بيكتب عشرة ساعات في اليوم بيكسر الجدول في أول أسبوع، واللي بيكتب أربع ساعات يقدر عليها بيكمل لآخر السنة. عشان كده أول حاجة بنسألها هنا هي الساعات الحقيقية اللي عندك، مش اللي نفسك فيها.</p>
+<p>الحاجة التانية هي التوزيع. لو سيبت المواد كلها لآخر أسبوع، هتذاكر بالرعب مش بالفهم. الجدول بيوزّع المواد على الأيام اللي فاضلة، ويدي المادة اللي امتحانها قريب مساحة أكبر، ويحجز اليومين اللي قبل كل امتحان لمراجعة المادة دي بس.</p>
+<p>التالتة هي الراحة. الجمعة راحة في الجدول، وده مش كسل: يوم راحة واحد في الأسبوع هو اللي بيخلي باقي الأيام شغالة. الرابعة إنك تشوف الجدول قدامك. اطبعه وعلّقه، وعلّم على كل يوم تخلصه، لأن اللي بيشوف تقدمه بيكمل.</p>
+
+<h2>جدول مذاكرة علمي علوم</h2>
+<p>علمي علوم بتختلف عن غيرها إن المواد العلمية فيها فهم ومسائل، مش حفظ بس. في الجدول اللي بتعمله، خلّي الأحياء والكيمياء والفيزياء صعب لو مش واثق فيهم، وهتلاقي الجدول بيديهم عدد حصص أكبر من المواد التانية. العربي والإنجليزي واللغة التانية سيبهم متوسط، إلا لو عندك مشكلة واضحة في واحدة فيهم فخلّيها صعب.</p>
+<p>قاعدة عملية: المادة العلمية محتاجة جلستين قصيرين أحسن من جلسة طويلة، لأن الجلسة الطويلة بتتحول لحفظ من غير فهم في آخر نص ساعة. لو ساعتك أربعة، خد ساعتين لمادة علمية، ساعة للغة، وساعة للمادة التالتة، وبدّل الترتيب كل يوم عشان مخك ما يتعوّدش على نمط واحد.</p>
+<p>وفوق كل ده، حل امتحانات السنوات اللي فاتت في آخر شهر. الجدول بيحجز لك مراجعة قبل كل امتحان، استخدمها في حل امتحان كامل بالوقت، مش في قراءة سريعة للملخصات.</p>
+
+<h2>جدول تنظيم المذاكرة للثانوية العامة</h2>
+<p>تنظيم المذاكرة مش معناه إنك تذاكر أكتر، معناه إنك تعرف بتعمل إيه النهاردة من غير ما تفكر. الجدول بيقول لك كل يوم: المادة، والساعات. لو خلصت بدري، متزودش من دماغك، سيبها للراحة، لأن الطاقة اللي بتتصرف النهاردة هي اللي محتاجها بكرة.</p>
+<p>حاجتين بيفرقوا مع الوقت. الأولى إنك علّم على كل يوم خلصته، لأن العلامة دي أرخص حافز عندك. التانية إنك كل ما تخلص مادة أو تخلص امتحان ترجع تعدّل الجدول، بدل ما تعمل جدول جديد من الصفر وتخسر اللي فات.</p>
+<p>ولو بتذاكر مع صحابك، اللينك اللي فيه جدولك تقدر تبعته لنفسك على واتساب وتفتحه من الموبايل، أو تبعته لصاحبك يبقى عندكم نفس الخطة ونفس أيام الراحة، وتقارنوا مين خلّص إيه.</p>
+
+<h2>أسئلة بتتكرر</h2>
+<p><b>كام ساعة مذاكرة في اليوم لثانوية عامة؟</b> مفيش رقم واحد ينفع للكل، والرقم الواقعي أهم من الطموح. ابدأ بالساعات اللي فعلاً عندك، أربعة مثلاً، والجدول هيوزّعها. لو قدرت تزود بعد أسبوعين، زوّدها في الجدول بدل ما تعمل جدول جديد.</p>
+<p><b>إزاي أوزع المواد على الأيام لحد الامتحان؟</b> الجدول بيدي المادة اللي امتحانها أقرب وقت أكبر، ويحجز اليومين اللي قبل كل امتحان لمراجعة المادة دي بس، والجمعة راحة. ولو مادة صعبة عليك، علّم عليها صعب وهياخد عدد حصص أكبر.</p>
+<p><b>الجدول بيتحفظ لو قفلت الصفحة؟</b> أيوه، المواد والساعات بتتحفظ في المتصفح بتاعك على نفس الجهاز. وكمان لما تعمل الجدول بيتحط في اللينك نفسه، فتقدر تنسخ اللينك وتفتحه في أي وقت أو على الموبايل.</p>
+<p><b>ينفع أعدل الجدول بعد ما عملته؟</b> أيوه، وده الطبيعي. كل ما تخلص مادة أو امتحان، غيّر التاريخ أو امسح المادة وأعد الجدول، بدل ما تعمل جدول جديد من الأول.</p>
+<p><b>إيه أحسن وقت للمراجعة قبل الامتحان؟</b> آخر يومين قبل كل امتحان وقت المراجعة، مش وقت مادة جديدة. الجدول بيحجزهم تلقائياً، والأفضل إنك تراجع بحل امتحان قديم بالوقت مش بقراءة سريعة.</p>
 </section>
 <section class="card no-print" style="margin-top:22px">
 <h2>عايزها ورق قدامك؟</h2>
@@ -91,7 +125,13 @@ footer{padding:22px 0;font-size:13px;color:#5b6b80}
 <footer><div class="w">من NortiQ Group LLC. أداة تخطيط، مش نصيحة دراسية. مفيش حاجة بتترفع، وكل حاجة بتتحفظ في المتصفح بتاعك.</div></footer>
 <script>
 (function(){
-var KEY="nortiq-jadwal-thanawiya-v1";
+var KEY="nortiq-jadwal-thanawiya-v2";
+var TRACKS={
+ sci:["اللغة العربية","اللغة الإنجليزية","اللغة الأجنبية الثانية","الأحياء","الكيمياء","الفيزياء"],
+ math:["اللغة العربية","اللغة الإنجليزية","اللغة الأجنبية الثانية","الرياضيات البحتة","الرياضيات التطبيقية","الكيمياء","الفيزياء"],
+ lit:["اللغة العربية","اللغة الإنجليزية","اللغة الأجنبية الثانية","الجغرافيا","التاريخ","الفلسفة والمنطق","علم النفس والاجتماع"]
+};
+var DIFF={easy:1,mid:1.6,hard:2.6};
 var rowsEl=document.getElementById("rows");
 var ar=function(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})};
 function toEn(v){return (v||"").replace(/[\u0660-\u0669]/g,function(d){return String("\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".indexOf(d))})}
@@ -104,33 +144,48 @@ function parseDate(v){
   return isNaN(dt.getTime())?null:dt;
 }
 var DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-function addRow(name,date){
+function addRow(name,date,diff){
   var d=document.createElement("div");
   d.className="row";
+  var sel=diff||"mid";
   d.innerHTML='<div><label>المادة</label><input type="text" class="sub" placeholder="مثال: رياضيات" value="'+(name||"")+'"></div>'+
+              '<div style="flex:0 0 120px"><label>صعوبتها</label><select class="df">'+
+              '<option value="easy"'+(sel==="easy"?" selected":"")+'>سهل</option>'+
+              '<option value="mid"'+(sel==="mid"?" selected":"")+'>متوسط</option>'+
+              '<option value="hard"'+(sel==="hard"?" selected":"")+'>صعب</option></select></div>'+
               '<div><label>تاريخ الامتحان</label><input type="text" class="dt" inputmode="numeric" placeholder="مثال: ٢٠/١٢/٢٠٢٦" value="'+(date||"")+'"></div>'+
               '<div style="flex:0 0 auto"><button class="x">امسح</button></div>';
   d.querySelector(".x").onclick=function(){d.remove();save()};
   rowsEl.appendChild(d);
-  d.querySelectorAll("input").forEach(function(i){i.onchange=save});
+  d.querySelectorAll("input,select").forEach(function(i){i.onchange=save});
 }
 function read(){
   var out=[];
   rowsEl.querySelectorAll(".row").forEach(function(r){
-    var n=r.querySelector(".sub").value.trim(), raw=r.querySelector(".dt").value.trim(), dt=parseDate(raw);
-    if(n&&dt) out.push({name:n,date:dt.getFullYear()+"-"+("0"+(dt.getMonth()+1)).slice(-2)+"-"+("0"+dt.getDate()).slice(-2),shown:raw});
+    var n=r.querySelector(".sub").value.trim(), raw=r.querySelector(".dt").value.trim(), dt=parseDate(raw), df=r.querySelector(".df").value;
+    if(n&&dt) out.push({name:n,diff:df,date:dt.getFullYear()+"-"+("0"+(dt.getMonth()+1)).slice(-2)+"-"+("0"+dt.getDate()).slice(-2)});
   });
   return out;
 }
 function save(){
   try{localStorage.setItem(KEY,JSON.stringify({subs:read(),hours:document.getElementById("hours").value}))}catch(e){}
 }
+function enc(){
+  var st={h:document.getElementById("hours").value,s:read().map(function(x){return [x.name,x.diff,x.date]})};
+  try{history.replaceState(null,"","#p="+encodeURIComponent(JSON.stringify(st)))}catch(e){}
+}
+function dec(){
+  var m=location.hash.match(/[#&]p=([^&]+)/);
+  if(!m) return null;
+  try{var o=JSON.parse(decodeURIComponent(m[1]));if(o&&o.s&&o.s.length)return o}catch(e){}
+  return null;
+}
+function fill(list){rowsEl.innerHTML="";list.forEach(function(x){addRow(x[0],x[2],x[1])})}
 function load(){
+  var fromUrl=dec();
+  if(fromUrl){fill(fromUrl.s);if(fromUrl.h)document.getElementById("hours").value=fromUrl.h;return}
   var raw=null; try{raw=localStorage.getItem(KEY)}catch(e){}
-  if(raw){try{var o=JSON.parse(raw);
-    (o.subs||[]).forEach(function(s){addRow(s.name,s.date)});
-    if(o.hours)document.getElementById("hours").value=o.hours;
-  }catch(e){}}
+  if(raw){try{var o=JSON.parse(raw);(o.subs||[]).forEach(function(s){addRow(s.name,s.date,s.diff)});if(o.hours)document.getElementById("hours").value=o.hours}catch(e){}}
   if(!rowsEl.children.length){addRow("","");addRow("","")}
 }
 function build(){
@@ -143,13 +198,12 @@ function build(){
   var days=[]; var d=new Date(today);
   while(d<=last){days.push(new Date(d)); d.setDate(d.getDate()+1)}
   if(days.length>200){alert("المدة طويلة أوي. راجع تواريخ الامتحانات.");return}
-  // priority weight per subject per day: closer exam = higher weight, and the 2 days before an exam are revision-only
   var plan=[];
-  days.forEach(function(day){
+  days.forEach(function(day,idx){
     var dd=function(s){var ex=new Date(s.date); ex.setHours(0,0,0,0); return Math.round((ex-day)/86400000)};
     var examToday=subs.filter(function(s){return dd(s)===0});
     var rev=subs.filter(function(s){return dd(s)===1});
-    var isRest=day.getDay()===5&&!examToday.length; // Friday off, unless an exam lands on it
+    var isRest=day.getDay()===5&&!examToday.length;
     var lines=[];
     if(!isRest){
       if(examToday.length){
@@ -159,10 +213,12 @@ function build(){
       }else{
         var cand=subs.filter(function(s){var ex=new Date(s.date);ex.setHours(0,0,0,0);return ex>=day});
         if(!cand.length) cand=subs;
+        var soft=cand.filter(function(s){return !(s.diff==="easy"&&idx%3===2)});
+        if(soft.length) cand=soft;
         var ws=cand.map(function(s){
           var ex=new Date(s.date);ex.setHours(0,0,0,0);
           var left=Math.max(1,Math.round((ex-day)/86400000));
-          return {s:s,w:1/left};
+          return {s:s,w:(DIFF[s.diff]||1.6)/left};
         });
         var tot=ws.reduce(function(a,b){return a+b.w},0);
         lines=ws.map(function(x){return {t:x.s.name,h:per*x.w/tot,kind:"new"}});
@@ -194,19 +250,35 @@ function build(){
   document.getElementById("phead").textContent="جدول مذاكرة من "+ar(first.getDate())+"/"+ar(first.getMonth()+1)+" لحد "+ar(lastD.getDate())+"/"+ar(lastD.getMonth()+1);
   document.getElementById("out").style.display="block";
   document.getElementById("out").scrollIntoView({behavior:"smooth"});
-  save();
+  enc(); save();
 }
 document.getElementById("add").onclick=function(){addRow("","");save()};
 document.getElementById("go").onclick=build;
 document.getElementById("print").onclick=function(){window.print()};
 document.getElementById("again").onclick=function(){document.querySelector("section").scrollIntoView({behavior:"smooth"})};
+document.getElementById("copy").onclick=function(){
+  var u=location.href;
+  try{navigator.clipboard.writeText(u).then(function(){document.getElementById("copied").textContent="اتنسخ. ابعته لنفسك على واتساب."},function(){window.prompt("انسخ اللينك:",u)})}
+  catch(e){window.prompt("انسخ اللينك:",u)}
+};
 document.getElementById("reset").onclick=function(){
   if(!confirm("تمسح كل المواد والجدول؟"))return;
   rowsEl.innerHTML="";addRow("","");addRow("","");
   document.getElementById("out").style.display="none";
   try{localStorage.removeItem(KEY)}catch(e){}
+  try{history.replaceState(null,"",location.pathname)}catch(e){}
 };
+document.querySelectorAll("#tracks .tr").forEach(function(b){
+  b.onclick=function(){
+    var t=b.getAttribute("data-t"), names=TRACKS[t];
+    rowsEl.innerHTML="";
+    names.forEach(function(n){addRow(n,"",t==="lit"?"mid":"mid")});
+    document.getElementById("tracknote").textContent="دي مواد "+b.textContent.trim()+" على النظام المعتاد، عدّلها لو نظامك مختلف، وبعدين اكتب تاريخ كل امتحان.";
+    save();
+  };
+});
 load();
+if(dec()) build();
 })();
 </script>
 <p style="text-align:center;margin:18px 0;font-size:.95rem"><a href="/store/" dir="rtl">ما هو NortiQ Tools؟</a><br><a href="/store/">What is this store?</a></p>
