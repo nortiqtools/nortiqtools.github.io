@@ -1,0 +1,27 @@
+name: nq-apply-patch
+on:
+  push:
+    paths:
+      - '.github/workflows/**'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply the staged patch to main and remove the helper
+        run: |
+          set -e
+          git config user.name "NortiQ Tools"
+          git config user.email "nortiqgroup@gmail.com"
+          P=$(ls .github/workflows/*.patch | head -1)
+          echo "applying $P"
+          git apply -p1 --whitespace=nowarn "$P"
+          rm -f "$P" .github/workflows/nq-apply*.yml
+          git add -A
+          git commit -m 'Thanawiya study schedule gains the track selector, per-subject difficulty, a shareable schedule URL and the question text; FAQPage on five Arabic pages; What you get heading now Arabic on thirteen pages'
+          git push origin main
