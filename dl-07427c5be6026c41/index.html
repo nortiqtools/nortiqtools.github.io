@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Countdown and Days-Until</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f7;color:#1c2430;font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+header{background:#1e3a5f;color:#fff;padding:26px 0 24px}
+.w{max-width:1100px;margin:0 auto;padding:0 22px}
+h1{margin:0 0 6px;font-size:27px;line-height:1.2;font-weight:800}
+.sub{margin:0;opacity:.85;font-size:15.5px}
+.card{background:#fff;border:1px solid #dde5ee;border-radius:12px;padding:22px 24px;margin:22px 0}
+h2{margin:0 0 16px;font-size:19px;color:#1e3a5f}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.name{flex:1 1 260px}
+label{font-size:14px;color:#5b6b80}
+input{font:inherit;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#1c2430}
+input[type=date],input[type=time]{min-width:170px}
+button{font:inherit;cursor:pointer}
+.add{margin-top:16px;background:#1e3a5f;color:#fff;border:0;border-radius:8px;padding:11px 20px;font-weight:700}
+.add:hover{background:#2a4d78}
+.presets{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.presets button{background:#e2e8f0;color:#1e3a5f;border:0;border-radius:8px;padding:9px 16px;font-weight:600}
+.presets button:hover{background:#d3dce8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.tile{background:#f1f5f9;border-radius:10px;padding:14px 16px;position:relative}
+.tname{font-weight:600;font-size:15.5px;padding-right:22px}
+.del{position:absolute;top:10px;right:10px;background:none;border:0;color:#8a99ab;font-size:17px;line-height:1;padding:2px 4px}
+.del:hover{color:#b4501f}
+.big{font-size:23px;font-weight:800;color:#1e3a5f;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.meta{font-size:13.5px;color:#5b6b80}
+.empty{color:#5b6b80;font-size:15px}
+footer{color:#5b6b80;font-size:13px;padding:4px 0 40px}
+@media(max-width:560px){h1{font-size:22px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Countdown and Days-Until</h1>
+<p class="sub">by NortiQ. Live countdowns to the dates that matter to you. Private, works offline, events stay on your device.</p>
+</div></header>
+<div class="w">
+<section class="card">
+<h2>Add an event</h2>
+<div class="row">
+  <div class="f name"><label for="n">Event name</label><input id="n" type="text" placeholder="Trip to the coast" autocomplete="off"></div>
+  <div class="f"><label for="d">Date</label><input id="d" type="date"></div>
+  <div class="f"><label for="t">Time (optional)</label><input id="t" type="time"></div>
+</div>
+<button class="add" id="add">Add countdown</button>
+<div class="presets">
+  <button data-p="newyear">New Year's Day</button>
+  <button data-p="christmas">Christmas</button>
+  <button data-p="halloween">Halloween</button>
+</div>
+</section>
+<section class="card">
+<h2>Your countdowns</h2>
+<div class="grid" id="grid"></div>
+<p class="empty" id="empty">No countdowns yet. Add a date above, or tap a preset.</p>
+</section>
+<footer>Countdowns tick live and use your device's clock and calendar. Events are stored only in this browser (local storage); nothing is uploaded.</footer>
+</div>
+<script>
+(function(){
+  var KEY='nq-countdowns-v1';
+  var events=[];
+  try{events=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){events=[]}
+  var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(events))}catch(e){}}
+  function pad(n){return n<10?'0'+n:''+n}
+  function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+  function target(ev){
+    var parts=(ev.date||'').split('-');
+    if(parts.length!==3)return null;
+    var t=(ev.time||'00:00').split(':');
+    return new Date(+parts[0],+parts[1]-1,+parts[2],+(t[0]||0),+(t[1]||0),0);
+  }
+  function fmtDate(d){
+    return DAYS[d.getDay()]+', '+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  }
+  function render(){
+    var grid=document.getElementById('grid');
+    grid.innerHTML='';
+    document.getElementById('empty').style.display=events.length?'none':'block';
+    events.forEach(function(ev){
+      var el=document.createElement('div');
+      el.className='tile';
+      el.innerHTML='<div class="tname"></div><button class="del" title="Remove">&times;</button><div class="big"></div><div class="meta"></div>';
+      el.querySelector('.tname').textContent=ev.name;
+      el.querySelector('.del').onclick=function(){events=events.filter(function(x){return x.id!==ev.id});save();render()};
+      grid.appendChild(el);
+      ev._el=el;
+    });
+    tick();
+  }
+  function tick(){
+    var now=new Date();
+    events.forEach(function(ev){
+      if(!ev._el)return;
+      var big=ev._el.querySelector('.big'), meta=ev._el.querySelector('.meta');
+      var t=target(ev);
+      if(!t){big.textContent='-';meta.textContent='';return}
+      var diff=t-now;
+      if(diff>0){
+        var d=Math.floor(diff/86400000);
+        var h=Math.floor(diff%86400000/3600000);
+        var m=Math.floor(diff%3600000/60000);
+        var s=Math.floor(diff%60000/1000);
+        big.textContent=(d>0? d+'d ':'')+pad(h)+':'+pad(m)+':'+pad(s);
+        meta.textContent='to go \u00b7 '+fmtDate(t);
+      }else{
+        var past=Math.floor(-diff/86400000);
+        big.textContent=past+(past===1?' day':' days');
+        meta.textContent='ago \u00b7 '+fmtDate(t);
+      }
+    });
+  }
+  function add(name,date,time){
+    if(!date)return;
+    events.push({id:'e'+Date.now()+Math.random().toString(16).slice(2,6),name:name||'Untitled event',date:date,time:time||''});
+    save();render();
+  }
+  document.getElementById('add').onclick=function(){
+    var n=document.getElementById('n'),d=document.getElementById('d'),t=document.getElementById('t');
+    if(!d.value){d.focus();return}
+    add(n.value.trim(),d.value,t.value);
+    n.value='';d.value='';t.value='';n.focus();
+  };
+  document.getElementById('n').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('add').click()});
+  document.querySelectorAll('.presets button').forEach(function(b){
+    b.onclick=function(){
+      var now=new Date(),y=now.getFullYear(),p=b.getAttribute('data-p'),mo,da,label;
+      if(p==='newyear'){mo=1;da=1;if(new Date(y,0,1)<now)y++;label='New Year\'s Day '+y;y=y;}
+      else if(p==='christmas'){mo=12;da=25;if(new Date(y,11,25)<now)y++;label='Christmas '+y;}
+      else {mo=10;da=31;if(new Date(y,9,31)<now)y++;label='Halloween '+y;}
+      add(label,iso(new Date(y,mo-1,da)),'');
+    };
+  });
+  render();
+  setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
