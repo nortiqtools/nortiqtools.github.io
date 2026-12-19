@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>جدول مذاكرة ثانوية عامة | خطّط كل يوم لحد الامتحان</title>
-<meta name="description" content="اكتب موادك ومواعيد امتحاناتها، والصفحة تبني جدول مذاكرة يوم بيوم بالعربي من النهاردة لحد آخر امتحان، بساعات تحددها انت وأيام راحة، وتطبعه.">
+<meta name="description" content="اكتب موادك ومواعيد امتحاناتها، والصفحة تبني جدول مذاكرة يوم بيوم من النهاردة لحد آخر امتحان، بساعات تحددها انت وأيام راحة، وكمان نسخة أسبوعية تقسم الخطة أسبوع بأسبوع، وتطبعه.">
 <link rel="canonical" href="https://nortiqtools.github.io/jadwal-mudakara-thanawiya/">
 <style>
 *{box-sizing:border-box}
@@ -42,6 +42,10 @@ footer{padding:22px 0;font-size:13px;color:#5b6b80}
 }
 .print-head{display:none}
 .tracks{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+#wk th,#wk td{font-size:13px;line-height:1.55;vertical-align:top}
+#wk td.rest{background:#fbf7ec}
+#wk td.rev{background:#f0f7ff}
+#wk td b{color:#123f4a}
 select{width:100%;padding:10px 12px;border:1px solid #b9c9c5;border-radius:8px;font:16px/1.4 inherit;background:#fff}
 #copied{font-size:13px;color:#16a34a;margin-inline-start:8px}
 </style><script data-goatcounter="https://nortiq-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -89,6 +93,13 @@ select{width:100%;padding:10px 12px;border:1px solid #b9c9c5;border-radius:8px;f
 <span class="note" id="copied"></span>
 </div>
 <p class="note no-print">الجدول ده مبني على التوزيع، مش وعد إنك تنجح. عدّله على قد يومك.</p>
+</section>
+<section id="wk-sec">
+<h2>جدول مذاكرة اسبوعي</h2>
+<p>نفس الخطة اللي فوق، بس مقسومة أسبوع بأسبوع: سبع خانات من الأحد للسبت، وفي كل خانة اليوم ومذاكرته والساعات اللي فيها. في ناس بتذاكر أحسن لما تشوف أسبوعها بس قدامها، بدل الشهر كله، وده اللي تطبعه وتعلّقه فوق المكتب.</p>
+<p>الخانات اللي فيها <span style="background:#f0f7ff">أزرق فاتح</span> هي أيام المراجعة والامتحانات، والخانة <span style="background:#fbf7ec">الفاتحة</span> هي يوم الراحة، والجمعة راحة في الجدول إلا لو عندك امتحان فيها. لو عايز تغيّر حاجة، عدّل المواد أو الساعات فوق واضغط اعمل الجدول تاني، والنسخة الأسبوعية بتتحدّث معاه.</p>
+<p class="note no-print" id="wk-note">اعمل جدولك من فوق، والنسخة الأسبوعية هتتعبّى لوحدها هنا.</p>
+<div style="overflow-x:auto"><table id="wk"><thead><tr><th>الأسبوع</th><th>الأحد</th><th>الاثنين</th><th>الثلاثاء</th><th>الأربعاء</th><th>الخميس</th><th>الجمعة</th><th>السبت</th></tr></thead><tbody></tbody></table></div>
 </section>
 <section class="no-print" id="guide">
 <h2>إيه اللي بيفرق في جدول مذاكرة ثانوية عامة</h2>
@@ -248,6 +259,33 @@ function build(){
     "<div><b>"+ar(Math.round(totalH))+"</b>ساعة مذاكرة</div>"+
     "<div><b>"+ar(subs.length)+"</b>مواد</div>";
   document.getElementById("phead").textContent="جدول مذاكرة من "+ar(first.getDate())+"/"+ar(first.getMonth()+1)+" لحد "+ar(lastD.getDate())+"/"+ar(lastD.getMonth()+1);
+  var wkb=document.querySelector("#wk tbody"); wkb.innerHTML="";
+  var weeks=[],cur=[];
+  plan.forEach(function(p){
+    var dow=p.day.getDay();
+    if(dow===0&&cur.length){weeks.push(cur);cur=[]}
+    if(!cur.length&&dow>0){for(var i=0;i<dow;i++)cur.push(null)}
+    cur.push(p);
+  });
+  if(cur.length)weeks.push(cur);
+  weeks.forEach(function(w,wi){
+    var tr=document.createElement("tr");
+    var cells="<td><b>الأسبوع "+ar(wi+1)+"</b><br>"+ar(w.filter(function(x){return x})[0].day.getDate())+"/"+ar(w.filter(function(x){return x})[0].day.getMonth()+1)+"</td>";
+    for(var i=0;i<7;i++){
+      var q=w[i];
+      if(!q){cells+="<td></td>";continue}
+      var cls=q.rest?"rest":(q.lines.length&&(q.lines[0].kind==="rev"||q.lines[0].kind==="exam")?"rev":"");
+      var t=q.rest?"راحة":q.lines.map(function(l){
+        var hh=Math.round(l.h*10)/10;
+        var pre=l.kind==="rev"?"مراجعة ":l.kind==="exam"?"امتحان ":"";
+        return pre+l.t+" ("+ar(hh)+")";
+      }).join("<br>");
+      cells+='<td'+(cls?' class="'+cls+'"':'')+'>'+t+"</td>";
+    }
+    tr.innerHTML=cells;
+    wkb.appendChild(tr);
+  });
+  var wkn=document.getElementById("wk-note"); if(wkn)wkn.style.display="none";
   document.getElementById("out").style.display="block";
   document.getElementById("out").scrollIntoView({behavior:"smooth"});
   enc(); save();
