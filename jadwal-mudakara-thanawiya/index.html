@@ -99,7 +99,7 @@ select{width:100%;padding:10px 12px;border:1px solid #b9c9c5;border-radius:8px;f
 <p>نفس الخطة اللي فوق، بس مقسومة أسبوع بأسبوع: سبع خانات من الأحد للسبت، وفي كل خانة اليوم ومذاكرته والساعات اللي فيها. في ناس بتذاكر أحسن لما تشوف أسبوعها بس قدامها، بدل الشهر كله، وده اللي تطبعه وتعلّقه فوق المكتب.</p>
 <p>الخانات اللي فيها <span style="background:#f0f7ff">أزرق فاتح</span> هي أيام المراجعة والامتحانات، والخانة <span style="background:#fbf7ec">الفاتحة</span> هي يوم الراحة، والجمعة راحة في الجدول إلا لو عندك امتحان فيها. لو عايز تغيّر حاجة، عدّل المواد أو الساعات فوق واضغط اعمل الجدول تاني، والنسخة الأسبوعية بتتحدّث معاه.</p>
 <p class="note no-print" id="wk-note">اعمل جدولك من فوق، والنسخة الأسبوعية هتتعبّى لوحدها هنا.</p>
-<div style="overflow-x:auto"><table id="wk"><thead><tr><th>الأسبوع</th><th>الأحد</th><th>الاثنين</th><th>الثلاثاء</th><th>الأربعاء</th><th>الخميس</th><th>الجمعة</th><th>السبت</th></tr></thead><tbody></tbody></table></div>
+<div style="overflow-x:auto" id="wk-wrap" hidden><table id="wk"><thead><tr><th>الأسبوع</th><th>الأحد</th><th>الاثنين</th><th>الثلاثاء</th><th>الأربعاء</th><th>الخميس</th><th>الجمعة</th><th>السبت</th></tr></thead><tbody></tbody></table></div>
 </section>
 <section class="no-print" id="guide">
 <h2>إيه اللي بيفرق في جدول مذاكرة ثانوية عامة</h2>
@@ -286,6 +286,7 @@ function build(){
     wkb.appendChild(tr);
   });
   var wkn=document.getElementById("wk-note"); if(wkn)wkn.style.display="none";
+  var wkw=document.getElementById("wk-wrap"); if(wkw)wkw.hidden=false;
   document.getElementById("out").style.display="block";
   document.getElementById("out").scrollIntoView({behavior:"smooth"});
   enc(); save();
